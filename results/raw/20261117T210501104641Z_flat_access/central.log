@@ -1,0 +1,15 @@
+2026-11-17T21:04:49+00:00 ssh rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="10" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:04:49+00:00 ssh sshd[11]: Server listening on 0.0.0.0 port 22.
+2026-11-17T21:04:49+00:00 ssh sshd[11]: Server listening on :: port 22.
+2026-11-17T21:05:03+00:00 ssh sshd[23]: Connection from 10.10.0.20 port 46880 on 10.10.0.40 port 22 rdomain ""
+2026-11-17T21:05:04+00:00 ssh sshd[23]: Accepted key ED25519 SHA256:4vLmGTgMP9zLRNxrCiB8/wvgswKqGYOeC1btPE9150c found at /etc/ssh/lab_authorized_keys:1
+2026-11-17T21:05:04+00:00 ssh sshd[23]: Postponed publickey for lab from 10.10.0.20 port 46880 ssh2 [preauth]
+2026-11-17T21:05:04+00:00 ssh sshd[23]: Accepted key ED25519 SHA256:4vLmGTgMP9zLRNxrCiB8/wvgswKqGYOeC1btPE9150c found at /etc/ssh/lab_authorized_keys:1
+2026-11-17T21:05:04+00:00 ssh sshd[23]: Accepted publickey for lab from 10.10.0.20 port 46880 ssh2: ED25519 SHA256:4vLmGTgMP9zLRNxrCiB8/wvgswKqGYOeC1btPE9150c
+2026-11-17T21:05:04+00:00 ssh sshd[23]: User child is on pid 25
+2026-11-17T21:05:04+00:00 ssh sshd[25]: Starting session: command for lab from 10.10.0.20 port 46880 id 0
+2026-11-17T21:05:04+00:00 ssh sshd[25]: Received disconnect from 10.10.0.20 port 46880:11: disconnected by user
+2026-11-17T21:05:04+00:00 ssh sshd[25]: Disconnected from user lab 10.10.0.20 port 46880
+2026-11-17T21:05:07+00:00 ssh sshd[33]: Connection from 10.10.0.10 port 38938 on 10.10.0.40 port 22 rdomain ""
+2026-11-17T21:05:07+00:00 ssh sshd[33]: error: kex_exchange_identification: Connection closed by remote host
+2026-11-17T21:05:07+00:00 ssh sshd[33]: Connection closed by 10.10.0.10 port 38938

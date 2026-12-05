@@ -1,0 +1,96 @@
+### F01 admin -> ssh with unauthorized key
+rc=255 elapsed_ms=135.5
+--- stdout
+
+--- stderr
+admin@ssh: Permission denied (publickey).
+
+
+### F01 admin -> ssh with correct key still works
+rc=0 elapsed_ms=185.4
+--- stdout
+
+--- stderr
+
+
+### F02 stop logger
+rc=0 elapsed_ms=116.5
+--- stdout
+logger
+
+--- stderr
+
+
+### F02 client -> web https while logger down
+rc=0 elapsed_ms=50.9
+--- stdout
+200
+--- stderr
+
+
+### F02 admin -> ssh while logger down
+rc=0 elapsed_ms=192.4
+--- stdout
+
+--- stderr
+
+
+### F02 marker from web
+rc=0
+
+
+### F02 marker from fw
+rc=0
+
+
+### F02 start logger
+rc=0 elapsed_ms=87.9
+--- stdout
+logger
+
+--- stderr
+
+
+### F02 client -> web https after logger restart
+rc=0 elapsed_ms=52.1
+--- stdout
+200
+--- stderr
+
+
+### F03 load ruleset with P01 on wrong port (8443)
+rc=0 elapsed_ms=81.5
+--- stdout
+
+--- stderr
+
+
+### F03 client -> web https with bad rule
+rc=28 elapsed_ms=3063.7
+--- stdout
+000
+--- stderr
+curl: (28) Failed to connect to web port 443 after 3002 ms: Timeout was reached
+
+
+### F03 admin -> web https unaffected (P02)
+rc=0 elapsed_ms=56.8
+--- stdout
+200
+--- stderr
+
+
+### F03 restore real ruleset
+rc=0 elapsed_ms=75.4
+--- stdout
+
+--- stderr
+
+
+### F03 client -> web https after restore
+rc=0 elapsed_ms=51.0
+--- stdout
+200
+--- stderr
+
+

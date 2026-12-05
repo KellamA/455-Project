@@ -1,0 +1,3 @@
+73 packets captured
+73 packets received by filter
+0 packets dropped by kernel

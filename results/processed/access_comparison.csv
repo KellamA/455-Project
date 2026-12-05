@@ -1,0 +1,15 @@
+case,policy,source,target,port,flat_expected,flat_observed,segmented_expected,segmented_observed,flat_run,segmented_run
+client-https,P01,client,web,443,success,success,success,success,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access
+admin-ssh,P02,admin,ssh,22,success,success,success,success,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access
+web-logging,P03,web,logger,514,success,success,success,success,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access
+ssh-logging,P03,ssh,logger,514,success,success,success,success,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access
+client-ssh,P06,client,ssh,22,success,success,timeout,timeout,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access
+client-logging,P06,client,logger,514,success,success,timeout,timeout,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access
+admin-web,P06,admin,web,443,success,success,timeout,timeout,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access
+server-client,P06,web,client,22,refused,refused,timeout,timeout,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access
+client-rtt,P07,client,web,,success,success,success,success,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access
+client-perf-port,P08,client,web,5201,refused,refused,refused,refused,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access
+admin-perf-port,P06,admin,web,5201,refused,refused,timeout,timeout,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access
+client-admin,D03,client,admin,22,refused,refused,timeout,refused,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access
+client-admin-ping,D03,client,admin,,success,success,timeout,success,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access
+web-ssh,D09,web,ssh,22,success,success,timeout,success,20261205T072522301897Z_flat_access,20261204T202756915224Z_segmented_access

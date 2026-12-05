@@ -1,0 +1,6 @@
+NAME               IMAGE            COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+cpts455-admin-1    cpts455-admin    "sleep infinity"         admin     36 seconds ago   Up 32 seconds             
+cpts455-client-1   cpts455-client   "sleep infinity"         client    36 seconds ago   Up 31 seconds             
+cpts455-logger-1   cpts455-logger   "rsyslogd -n -iNONE"     logger    36 seconds ago   Up 30 seconds (healthy)   
+cpts455-ssh-1      cpts455-ssh      "/usr/local/bin/star…"   ssh       35 seconds ago   Up 29 seconds (healthy)   
+cpts455-web-1      cpts455-web      "/usr/local/bin/star…"   web       36 seconds ago   Up 34 seconds (healthy)   

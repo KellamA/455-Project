@@ -1,0 +1,13 @@
+scenario,step,expected,observed,elapsed_ms
+F01,unauthorized SSH key,denied,denied,211.9
+F01,SSH rejection at logger,logged,logged,75.9
+F01,authorized SSH key,success,success,235.6
+F02,HTTPS during logger outage,success,success,78.8
+F02,SSH during logger outage,success,success,253.7
+F02,queued web message delivered,logged,logged,1126.1
+F02,queued fw message delivered,logged,logged,63.5
+F02,HTTPS after logger restart,success,success,65.0
+F03,HTTPS with P01 missing,timeout,timeout,5076.1
+F03,central denial for HTTPS,logged,logged,65.8
+F03,independent SSH rule,success,success,233.8
+F03,HTTPS after restoring P01,success,success,67.2

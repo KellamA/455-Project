@@ -1,0 +1,22 @@
+case_id,matrix_id,src,dst,type,port,key,expected,observed,detail,match,elapsed_ms
+A01,P01,client,web,https,,,ok,ok,http-200,yes,42.4
+A02,P02,admin,web,https,,,ok,ok,http-200,yes,60.0
+A03,P03,admin,ssh,ssh,,admin_ed25519,ok,ok,authenticated,yes,195.8
+A04,P04,client,logger,tcp,514,,reach,reach,open,yes,37.1
+A05,P04,web,logger,tcp,514,,reach,reach,open,yes,40.3
+A06,P04,ssh,logger,tcp,514,,reach,reach,open,yes,49.2
+A07,P05,client,web,icmp,,,reach,reach,echo-reply,yes,1053.0
+S01,P03,admin,ssh,ssh,,wrong_ed25519,denied,denied,permission-denied,yes,150.9
+S02,D01,client,ssh,ssh,,client_ed25519,denied,denied,permission-denied,yes,148.8
+D01a,D01,client,ssh,tcp,22,,reach,reach,open,yes,45.5
+D02a,D02,web,client,tcp,22,,reach,reach,refused,yes,56.8
+D02b,D02,ssh,admin,icmp,,,reach,reach,echo-reply,yes,1071.5
+D03a,D03,client,admin,tcp,22,,reach,reach,refused,yes,54.9
+D03b,D03,client,admin,icmp,,,reach,reach,echo-reply,yes,1097.9
+D04a,D04,client,logger,tcp,22,,reach,reach,refused,yes,50.0
+D04b,D04,web,logger,icmp,,,reach,reach,echo-reply,yes,1100.2
+D05a,D05,client,fw,tcp,22,,skip,skip,not applicable in this mode,skip,
+L01,D99,client,web,tcp,22,,reach,reach,refused,yes,57.8
+L02,D99,client,web,tcp,80,,reach,reach,refused,yes,48.0
+L03,D99,client,ssh,icmp,,,reach,reach,echo-reply,yes,1112.2
+L04,D99,web,ssh,tcp,22,,reach,reach,open,yes,59.4

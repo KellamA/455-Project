@@ -1,0 +1,1 @@
+nc: connect to logger (10.10.30.10) port 514 (tcp) timed out: Operation now in progress

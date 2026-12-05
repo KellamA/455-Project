@@ -1,0 +1,4 @@
+interface,duration_seconds,sanitized_bytes
+fw-user,30,5030
+fw-server,30,6908
+fw-mgmt,30,2664

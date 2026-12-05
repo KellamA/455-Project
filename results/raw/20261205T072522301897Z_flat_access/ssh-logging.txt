@@ -1,0 +1,1 @@
+Connection to logger (10.10.0.50) 514 port [tcp/*] succeeded!

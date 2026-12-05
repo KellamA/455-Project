@@ -1,0 +1,5 @@
+timestamp,policy,source,destination,port,expected,observed
+2026-12-04T20:31:25.861959+00:00,P01,client,web,443,success,success
+2026-12-04T20:31:25.939029+00:00,P06,client,ssh,22,timeout,timeout
+2026-12-04T20:31:29.010676+00:00,P02,admin,ssh,22,success,success
+2026-12-04T20:31:29.249759+00:00,P03,web,logger,514,success,success

@@ -1,0 +1,69 @@
+2026-11-17T21:10:35+00:00 fw rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="10" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:10:33+00:00 ssh rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="9" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:10:33+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:33+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-11-17T21:10:33+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:33+00:00 ssh sshd[10]: Server listening on 0.0.0.0 port 22.
+2026-11-17T21:10:33+00:00 ssh sshd[10]: Server listening on :: port 22.
+2026-11-17T21:10:34+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:35+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:36+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:37+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:38+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:39+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:40+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:41+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:42+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:43+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:44+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:45+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:46+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:47+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:48+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:49+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:50+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:51+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:33+00:00 ssh rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="9" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:10:55+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-11-17T21:10:32+00:00 web rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="9" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:10:32+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:32+00:00 web rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-11-17T21:10:32+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:33+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:34+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:35+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:36+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:37+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:38+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:39+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:40+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:41+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:42+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:43+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:44+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:45+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:46+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:47+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:48+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:49+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:10:32+00:00 web rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="9" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:10:58+00:00 web rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-11-17T21:10:59+00:00 web web nginx_access: 10.10.10.10 - - [17/Nov/2026:21:10:59 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-11-17T21:11:00+00:00 ssh sshd[38]: Connection from 10.10.10.20 port 52000 on 10.10.20.20 port 22 rdomain ""
+2026-11-17T21:11:01+00:00 ssh sshd[38]: Accepted key ED25519 SHA256:4vLmGTgMP9zLRNxrCiB8/wvgswKqGYOeC1btPE9150c found at /etc/ssh/lab_authorized_keys:1
+2026-11-17T21:11:01+00:00 ssh sshd[38]: Postponed publickey for lab from 10.10.10.20 port 52000 ssh2 [preauth]
+2026-11-17T21:11:01+00:00 ssh sshd[38]: Accepted key ED25519 SHA256:4vLmGTgMP9zLRNxrCiB8/wvgswKqGYOeC1btPE9150c found at /etc/ssh/lab_authorized_keys:1
+2026-11-17T21:11:01+00:00 ssh sshd[38]: Accepted publickey for lab from 10.10.10.20 port 52000 ssh2: ED25519 SHA256:4vLmGTgMP9zLRNxrCiB8/wvgswKqGYOeC1btPE9150c
+2026-11-17T21:11:01+00:00 ssh sshd[38]: User child is on pid 40
+2026-11-17T21:11:01+00:00 ssh sshd[40]: Starting session: command for lab from 10.10.10.20 port 52000 id 0
+2026-11-17T21:11:01+00:00 ssh sshd[40]: Close session: user lab from 10.10.10.20 port 52000 id 0
+2026-11-17T21:11:01+00:00 ssh sshd[40]: Received disconnect from 10.10.10.20 port 52000:11: disconnected by user
+2026-11-17T21:11:01+00:00 ssh sshd[40]: Disconnected from user lab 10.10.10.20 port 52000
+2026-11-17T21:11:05+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=26:ea:26:0c:fa:03:fe:bc:10:a1:0f:0a:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=10093 DF PROTO=TCP SPT=40998 DPT=22 SEQ=3586521048 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:11:06+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=26:ea:26:0c:fa:03:fe:bc:10:a1:0f:0a:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=10094 DF PROTO=TCP SPT=40998 DPT=22 SEQ=3586521048 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:11:09+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-mgmt MAC=26:ea:26:0c:fa:03:fe:bc:10:a1:0f:0a:08:00 SRC=10.10.10.10 DST=10.10.30.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=31162 DF PROTO=TCP SPT=44400 DPT=514 SEQ=935042627 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:11:10+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-mgmt MAC=26:ea:26:0c:fa:03:fe:bc:10:a1:0f:0a:08:00 SRC=10.10.10.10 DST=10.10.30.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=31163 DF PROTO=TCP SPT=44400 DPT=514 SEQ=935042627 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:11:13+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=26:ea:26:0c:fa:03:22:11:13:21:18:31:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=19554 DF PROTO=TCP SPT=46094 DPT=443 SEQ=2850266858 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:11:14+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=26:ea:26:0c:fa:03:22:11:13:21:18:31:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=19555 DF PROTO=TCP SPT=46094 DPT=443 SEQ=2850266858 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:11:17+00:00 fw ulogd[11]: ZT-DENY  IN=fw-server OUT=fw-user MAC=f2:ca:6d:8a:79:a3:a6:73:50:22:49:05:08:00 SRC=10.10.20.10 DST=10.10.10.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=1590 DF PROTO=TCP SPT=46596 DPT=22 SEQ=3169346045 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:11:18+00:00 fw ulogd[11]: ZT-DENY  IN=fw-server OUT=fw-user MAC=f2:ca:6d:8a:79:a3:a6:73:50:22:49:05:08:00 SRC=10.10.20.10 DST=10.10.10.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=1591 DF PROTO=TCP SPT=46596 DPT=22 SEQ=3169346045 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 

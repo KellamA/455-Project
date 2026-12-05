@@ -1,0 +1,7 @@
+mode,run,segmented_policy_category,counted_outcome,count,attempts,percent
+flat,20261205T072522301897Z_flat_access,Authorized service connections,success,4,4,100.0
+segmented,20261204T202756915224Z_segmented_access,Authorized service connections,success,4,4,100.0
+flat,20261205T072522301897Z_flat_access,Unauthorized inter-zone probes,timeout,0,5,0.0
+segmented,20261204T202756915224Z_segmented_access,Unauthorized inter-zone probes,timeout,5,5,100.0
+flat,20261205T072522301897Z_flat_access,Same-zone isolation objectives,timeout,0,3,0.0
+segmented,20261204T202756915224Z_segmented_access,Same-zone isolation objectives,timeout,0,3,0.0

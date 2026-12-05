@@ -1,0 +1,17 @@
+scenario,step,expected,observed,detail,match,elapsed_ms
+F01,admin -> ssh with unauthorized key,denied,denied,permission-denied,yes,135.5
+F01,logger has sshd 'Failed publickey' entry,logged,logged,after 0.06s,yes,
+F01,admin -> ssh with correct key still works,ok,ok,authenticated,yes,185.4
+F02,stop logger,stopped,stopped,,yes,116.5
+F02,client -> web https while logger down,ok,ok,http-200,yes,50.9
+F02,admin -> ssh while logger down,ok,ok,authenticated,yes,192.4
+F02,start logger,listening,listening,outage 9.5s,yes,87.9
+F02,outage message from web reached logger,delivered,delivered,1.75s after logger restart,yes,
+F02,outage message from fw reached logger,delivered,delivered,0.61s after logger restart,yes,
+F02,client -> web https after logger restart,ok,ok,http-200,yes,52.1
+F03,load ruleset with P01 on wrong port (8443),loaded,loaded,,yes,81.5
+F03,client -> web https with bad rule,block,block,timeout,yes,3063.7
+F03,denied https attempt logged as ZT-DENY,logged,logged,after 0.05s,yes,
+F03,admin -> web https unaffected (P02),ok,ok,http-200,yes,56.8
+F03,restore real ruleset,loaded,loaded,,yes,75.4
+F03,client -> web https after restore,ok,ok,http-200; recovered 126.5 ms after restore started,yes,51.0

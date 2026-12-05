@@ -1,0 +1,180 @@
+### A01 client -> web (https)
+rc=0 elapsed_ms=43.7
+--- stdout
+200
+--- stderr
+
+
+### A02 admin -> web (https)
+rc=0 elapsed_ms=50.1
+--- stdout
+200
+--- stderr
+
+
+### A03 admin -> ssh (ssh)
+rc=0 elapsed_ms=194.6
+--- stdout
+
+--- stderr
+
+
+### A04 client -> logger (tcp)
+rc=0 elapsed_ms=54.4
+--- stdout
+
+--- stderr
+
+
+### A05 web -> logger (tcp)
+rc=0 elapsed_ms=45.6
+--- stdout
+
+--- stderr
+
+
+### A06 ssh -> logger (tcp)
+rc=0 elapsed_ms=54.8
+--- stdout
+
+--- stderr
+
+
+### A07 client -> web (icmp)
+rc=0 elapsed_ms=1051.8
+--- stdout
+PING web (10.10.20.10) 56(84) bytes of data.
+64 bytes from 10.10.20.10: icmp_seq=1 ttl=63 time=0.053 ms
+64 bytes from 10.10.20.10: icmp_seq=2 ttl=63 time=0.108 ms
+
+--- web ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.053/0.080/0.108/0.027 ms
+
+--- stderr
+
+
+### S01 admin -> ssh (ssh)
+rc=255 elapsed_ms=150.6
+--- stdout
+
+--- stderr
+admin@ssh: Permission denied (publickey).
+
+
+### S02 client -> ssh (ssh)
+rc=255 elapsed_ms=3059.9
+--- stdout
+
+--- stderr
+ssh: connect to host ssh port 22: Connection timed out
+
+
+### D01a client -> ssh (tcp)
+rc=124 elapsed_ms=4062.5
+--- stdout
+
+--- stderr
+
+
+### D02a web -> client (tcp)
+rc=124 elapsed_ms=4074.1
+--- stdout
+
+--- stderr
+
+
+### D02b ssh -> admin (icmp)
+rc=1 elapsed_ms=3069.0
+--- stdout
+PING admin (10.10.10.20) 56(84) bytes of data.
+
+--- admin ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1012ms
+
+
+--- stderr
+
+
+### D03a client -> admin (tcp)
+rc=1 elapsed_ms=53.2
+--- stdout
+
+--- stderr
+bash: connect: Connection refused
+bash: line 1: /dev/tcp/admin/22: Connection refused
+
+
+### D03b client -> admin (icmp)
+rc=0 elapsed_ms=1081.7
+--- stdout
+PING admin (10.10.10.20) 56(84) bytes of data.
+64 bytes from 10.10.10.20: icmp_seq=1 ttl=64 time=0.049 ms
+64 bytes from 10.10.10.20: icmp_seq=2 ttl=64 time=0.115 ms
+
+--- admin ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1032ms
+rtt min/avg/max/mdev = 0.049/0.082/0.115/0.033 ms
+
+--- stderr
+
+
+### D04a client -> logger (tcp)
+rc=124 elapsed_ms=4051.8
+--- stdout
+
+--- stderr
+
+
+### D04b web -> logger (icmp)
+rc=1 elapsed_ms=3068.4
+--- stdout
+PING logger (10.10.30.10) 56(84) bytes of data.
+
+--- logger ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1007ms
+
+
+--- stderr
+
+
+### D05a client -> fw (tcp)
+rc=124 elapsed_ms=4053.4
+--- stdout
+
+--- stderr
+
+
+### L01 client -> web (tcp)
+rc=124 elapsed_ms=4066.1
+--- stdout
+
+--- stderr
+
+
+### L02 client -> web (tcp)
+rc=124 elapsed_ms=4055.9
+--- stdout
+
+--- stderr
+
+
+### L03 client -> ssh (icmp)
+rc=1 elapsed_ms=3129.5
+--- stdout
+PING ssh (10.10.20.20) 56(84) bytes of data.
+
+--- ssh ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1061ms
+
+
+--- stderr
+
+
+### L04 web -> ssh (tcp)
+rc=0 elapsed_ms=50.9
+--- stdout
+
+--- stderr
+
+

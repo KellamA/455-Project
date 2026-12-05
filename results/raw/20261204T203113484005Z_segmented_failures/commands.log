@@ -1,0 +1,296 @@
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T logger sh -ec touch /var/log/lab/events.log && wc -l < /var/log/lab/events.log
+96
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T admin mktemp -d
+/tmp/tmp.8SsbHQjPEt
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T admin ssh-keygen -q -t ed25519 -N  -f /tmp/tmp.8SsbHQjPEt/wrong
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T admin ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=3 -o IdentitiesOnly=yes -i /tmp/tmp.8SsbHQjPEt/wrong -p 22 lab@ssh true
+lab@ssh: Permission denied (publickey).
+ rc=255
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T logger tail -n +97 /var/log/lab/events.log
+2026-12-04T20:31:14+00:00 ssh sshd[191]: Connection from 10.10.10.20 port 48442 on 10.10.20.20 port 22 rdomain ""
+2026-12-04T20:31:14+00:00 ssh sshd[191]: Failed publickey for lab from 10.10.10.20 port 48442 ssh2: ED25519 SHA256:0UAjfHiNK04JzA+kLHTtUiL/vdGwO8TsgMylg53jZjw
+2026-12-04T20:31:14+00:00 ssh sshd[191]: Connection closed by authenticating user lab 10.10.10.20 port 48442 [preauth]
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T admin ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=3 -o IdentitiesOnly=yes -i /run/keys/admin -p 22 lab@ssh true
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T admin rm -f /tmp/tmp.8SsbHQjPEt/wrong /tmp/tmp.8SsbHQjPEt/wrong.pub
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T admin rmdir /tmp/tmp.8SsbHQjPEt
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T logger sh -ec touch /var/log/lab/events.log && wc -l < /var/log/lab/events.log
+109
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml stop logger
+ Container cpts455-logger-1  Stopping
+ Container cpts455-logger-1  Stopped
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T client curl --fail --show-error --silent --max-time 5 --noproxy * --cacert /run/tls/ca.pem https://web:443/
+CptS 455 HTTPS service
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T admin ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=3 -o IdentitiesOnly=yes -i /run/keys/admin -p 22 lab@ssh true
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T web logger -t outage-test outage-ef01ea6d8641455ab78fc7b37007257d-web
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T fw logger -t outage-test outage-ef01ea6d8641455ab78fc7b37007257d-fw
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml up -d --wait logger
+ Container cpts455-logger-1  Starting
+ Container cpts455-logger-1  Started
+ Container cpts455-logger-1  Waiting
+ Container cpts455-logger-1  Healthy
+ rc=0
+$ ./compose/routes.sh logger
+default via 10.10.30.1 dev eth0 
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T logger tail -n +110 /var/log/lab/events.log
+2026-12-04T20:31:15+00:00 fw outage-test: outage-ef01ea6d8641455ab78fc7b37007257d-fw
+2026-12-04T20:31:15+00:00 fw rsyslogd: omfwd: remote server at logger:514 seems to have closed connection. This often happens when the remote peer (or an interim system like a load balancer or firewall) shuts down or aborts a connection. Rsyslog will re-open the connection if configured to do so (we saw a generic IO Error, which usually goes along with that behaviour). [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:31:15+00:00 fw rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:31:16+00:00 fw rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Connection from 10.10.10.20 port 48460 on 10.10.20.20 port 22 rdomain ""
+2026-12-04T20:31:15+00:00 ssh rsyslogd: omfwd: remote server at logger:514 seems to have closed connection. This often happens when the remote peer (or an interim system like a load balancer or firewall) shuts down or aborts a connection. Rsyslog will re-open the connection if configured to do so (we saw a generic IO Error, which usually goes along with that behaviour). [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:31:15+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Postponed publickey for lab from 10.10.10.20 port 48460 ssh2 [preauth]
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Accepted publickey for lab from 10.10.10.20 port 48460 ssh2: ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w
+2026-12-04T20:31:15+00:00 ssh sshd[197]: User child is on pid 199
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Starting session: command for lab from 10.10.10.20 port 48460 id 0
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Close session: user lab from 10.10.10.20 port 48460 id 0
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Received disconnect from 10.10.10.20 port 48460:11: disconnected by user
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Disconnected from user lab 10.10.10.20 port 48460
+2026-12-04T20:31:18+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T logger tail -n +110 /var/log/lab/events.log
+2026-12-04T20:31:15+00:00 fw outage-test: outage-ef01ea6d8641455ab78fc7b37007257d-fw
+2026-12-04T20:31:15+00:00 fw rsyslogd: omfwd: remote server at logger:514 seems to have closed connection. This often happens when the remote peer (or an interim system like a load balancer or firewall) shuts down or aborts a connection. Rsyslog will re-open the connection if configured to do so (we saw a generic IO Error, which usually goes along with that behaviour). [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:31:15+00:00 fw rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:31:16+00:00 fw rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Connection from 10.10.10.20 port 48460 on 10.10.20.20 port 22 rdomain ""
+2026-12-04T20:31:15+00:00 ssh rsyslogd: omfwd: remote server at logger:514 seems to have closed connection. This often happens when the remote peer (or an interim system like a load balancer or firewall) shuts down or aborts a connection. Rsyslog will re-open the connection if configured to do so (we saw a generic IO Error, which usually goes along with that behaviour). [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:31:15+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Postponed publickey for lab from 10.10.10.20 port 48460 ssh2 [preauth]
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Accepted publickey for lab from 10.10.10.20 port 48460 ssh2: ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w
+2026-12-04T20:31:15+00:00 ssh sshd[197]: User child is on pid 199
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Starting session: command for lab from 10.10.10.20 port 48460 id 0
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Close session: user lab from 10.10.10.20 port 48460 id 0
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Received disconnect from 10.10.10.20 port 48460:11: disconnected by user
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Disconnected from user lab 10.10.10.20 port 48460
+2026-12-04T20:31:18+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-12-04T20:31:14+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:31:14 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:31:14+00:00 web rsyslogd: omfwd: remote server at logger:514 seems to have closed connection. This often happens when the remote peer (or an interim system like a load balancer or firewall) shuts down or aborts a connection. Rsyslog will re-open the connection if configured to do so (we saw a generic IO Error, which usually goes along with that behaviour). [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:31:14+00:00 web rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:31:15+00:00 web outage-test: outage-ef01ea6d8641455ab78fc7b37007257d-web
+2026-12-04T20:31:19+00:00 web rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T logger tail -n +110 /var/log/lab/events.log
+2026-12-04T20:31:15+00:00 fw outage-test: outage-ef01ea6d8641455ab78fc7b37007257d-fw
+2026-12-04T20:31:15+00:00 fw rsyslogd: omfwd: remote server at logger:514 seems to have closed connection. This often happens when the remote peer (or an interim system like a load balancer or firewall) shuts down or aborts a connection. Rsyslog will re-open the connection if configured to do so (we saw a generic IO Error, which usually goes along with that behaviour). [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:31:15+00:00 fw rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:31:16+00:00 fw rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Connection from 10.10.10.20 port 48460 on 10.10.20.20 port 22 rdomain ""
+2026-12-04T20:31:15+00:00 ssh rsyslogd: omfwd: remote server at logger:514 seems to have closed connection. This often happens when the remote peer (or an interim system like a load balancer or firewall) shuts down or aborts a connection. Rsyslog will re-open the connection if configured to do so (we saw a generic IO Error, which usually goes along with that behaviour). [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:31:15+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Postponed publickey for lab from 10.10.10.20 port 48460 ssh2 [preauth]
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Accepted publickey for lab from 10.10.10.20 port 48460 ssh2: ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w
+2026-12-04T20:31:15+00:00 ssh sshd[197]: User child is on pid 199
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Starting session: command for lab from 10.10.10.20 port 48460 id 0
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Close session: user lab from 10.10.10.20 port 48460 id 0
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Received disconnect from 10.10.10.20 port 48460:11: disconnected by user
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Disconnected from user lab 10.10.10.20 port 48460
+2026-12-04T20:31:18+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-12-04T20:31:14+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:31:14 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:31:14+00:00 web rsyslogd: omfwd: remote server at logger:514 seems to have closed connection. This often happens when the remote peer (or an interim system like a load balancer or firewall) shuts down or aborts a connection. Rsyslog will re-open the connection if configured to do so (we saw a generic IO Error, which usually goes along with that behaviour). [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:31:14+00:00 web rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:31:15+00:00 web outage-test: outage-ef01ea6d8641455ab78fc7b37007257d-web
+2026-12-04T20:31:19+00:00 web rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T client curl --fail --show-error --silent --max-time 5 --noproxy * --cacert /run/tls/ca.pem https://web:443/
+CptS 455 HTTPS service
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T logger sh -ec touch /var/log/lab/events.log && wc -l < /var/log/lab/events.log
+132
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T fw sh -c set -eu
+        test "$(grep -c 'accept comment "P01 ' /etc/nftables.conf)" -eq 1
+        sed '/accept comment "P01 /d' /etc/nftables.conf > /tmp/no-https.nft
+        nft -c -f /tmp/no-https.nft && nft -f /tmp/no-https.nft
+        
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T client curl --fail --show-error --silent --max-time 5 --noproxy * --cacert /run/tls/ca.pem https://web:443/
+curl: (28) Connection timed out after 5001 milliseconds
+ rc=28
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T logger tail -n +133 /var/log/lab/events.log
+2026-12-04T20:31:20+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=20979 DF PROTO=TCP SPT=52482 DPT=443 SEQ=2917538779 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:31:21+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=20980 DF PROTO=TCP SPT=52482 DPT=443 SEQ=2917538779 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:31:22+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=20981 DF PROTO=TCP SPT=52482 DPT=443 SEQ=2917538779 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:31:23+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=20982 DF PROTO=TCP SPT=52482 DPT=443 SEQ=2917538779 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:31:23+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=20983 DF PROTO=TCP SPT=52482 DPT=443 SEQ=2917538779 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T admin ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=3 -o IdentitiesOnly=yes -i /run/keys/admin -p 22 lab@ssh true
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T fw nft -c -f /etc/nftables.conf
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T fw nft -f /etc/nftables.conf
+ rc=0
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T client curl --fail --show-error --silent --max-time 5 --noproxy * --cacert /run/tls/ca.pem https://web:443/
+CptS 455 HTTPS service
+ rc=0
+F03 restore through first HTTPS probe: 218.1 ms
+$ docker compose -p cpts455 -f compose/common.yml -f compose/segmented.yml exec -T logger cat /var/log/lab/events.log
+2026-12-04T20:27:46+00:00 fw rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="10" x-info="https://www.rsyslog.com"] start
+2026-12-04T20:27:45+00:00 ssh rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="9" x-info="https://www.rsyslog.com"] start
+2026-12-04T20:27:45+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:45+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:27:45+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:45+00:00 ssh sshd[10]: Server listening on 0.0.0.0 port 22.
+2026-12-04T20:27:45+00:00 ssh sshd[10]: Server listening on :: port 22.
+2026-12-04T20:27:46+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:47+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:48+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:49+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:50+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:51+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:52+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:53+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:54+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:55+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:45+00:00 ssh rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="9" x-info="https://www.rsyslog.com"] start
+2026-12-04T20:27:56+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-12-04T20:27:46+00:00 web rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="8" x-info="https://www.rsyslog.com"] start
+2026-12-04T20:27:46+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:46+00:00 web rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:27:46+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:47+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:48+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:49+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:50+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:51+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:52+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:53+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:54+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:55+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:56+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:27:46+00:00 web rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="8" x-info="https://www.rsyslog.com"] start
+2026-12-04T20:27:57+00:00 web rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-12-04T20:27:57+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:27:57 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:27:57+00:00 ssh sshd[28]: Connection from 10.10.10.20 port 38436 on 10.10.20.20 port 22 rdomain ""
+2026-12-04T20:27:57+00:00 ssh sshd[28]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:27:57+00:00 ssh sshd[28]: Postponed publickey for lab from 10.10.10.20 port 38436 ssh2 [preauth]
+2026-12-04T20:27:57+00:00 ssh sshd[28]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:27:57+00:00 ssh sshd[28]: Accepted publickey for lab from 10.10.10.20 port 38436 ssh2: ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w
+2026-12-04T20:27:57+00:00 ssh sshd[28]: User child is on pid 30
+2026-12-04T20:27:57+00:00 ssh sshd[30]: Starting session: command for lab from 10.10.10.20 port 38436 id 0
+2026-12-04T20:27:57+00:00 ssh sshd[30]: Received disconnect from 10.10.10.20 port 38436:11: disconnected by user
+2026-12-04T20:27:57+00:00 ssh sshd[30]: Disconnected from user lab 10.10.10.20 port 38436
+2026-12-04T20:27:58+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=61128 DF PROTO=TCP SPT=37328 DPT=22 SEQ=1781765964 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:27:59+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=61129 DF PROTO=TCP SPT=37328 DPT=22 SEQ=1781765964 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:27:59+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=61130 DF PROTO=TCP SPT=37328 DPT=22 SEQ=1781765964 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:28:01+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-mgmt MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.30.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=24623 DF PROTO=TCP SPT=55962 DPT=514 SEQ=3880745552 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:28:02+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-mgmt MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.30.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=24624 DF PROTO=TCP SPT=55962 DPT=514 SEQ=3880745552 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:28:03+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-mgmt MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.30.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=24625 DF PROTO=TCP SPT=55962 DPT=514 SEQ=3880745552 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:28:03+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:16:73:14:e9:1f:c6:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=20717 DF PROTO=TCP SPT=42332 DPT=443 SEQ=4183738232 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:28:06+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:16:73:14:e9:1f:c6:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=20718 DF PROTO=TCP SPT=42332 DPT=443 SEQ=4183738232 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:28:07+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:16:73:14:e9:1f:c6:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=20719 DF PROTO=TCP SPT=42332 DPT=443 SEQ=4183738232 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:28:07+00:00 fw ulogd[11]: ZT-DENY  IN=fw-server OUT=fw-user MAC=1a:d0:e3:31:62:18:da:6e:26:2c:50:60:08:00 SRC=10.10.20.10 DST=10.10.10.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=3576 DF PROTO=TCP SPT=55864 DPT=22 SEQ=114014945 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:28:09+00:00 fw ulogd[11]: ZT-DENY  IN=fw-server OUT=fw-user MAC=1a:d0:e3:31:62:18:da:6e:26:2c:50:60:08:00 SRC=10.10.20.10 DST=10.10.10.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=3577 DF PROTO=TCP SPT=55864 DPT=22 SEQ=114014945 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:28:10+00:00 fw ulogd[11]: ZT-DENY  IN=fw-server OUT=fw-user MAC=1a:d0:e3:31:62:18:da:6e:26:2c:50:60:08:00 SRC=10.10.20.10 DST=10.10.10.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=3578 DF PROTO=TCP SPT=55864 DPT=22 SEQ=114014945 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:28:11+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:16:73:14:e9:1f:c6:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=36738 DF PROTO=TCP SPT=37232 DPT=5201 SEQ=279509371 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:28:12+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:16:73:14:e9:1f:c6:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=36739 DF PROTO=TCP SPT=37232 DPT=5201 SEQ=279509371 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:28:13+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:16:73:14:e9:1f:c6:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=36740 DF PROTO=TCP SPT=37232 DPT=5201 SEQ=279509371 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:28:13+00:00 ssh sshd[46]: Connection from 10.10.20.10 port 47444 on 10.10.20.20 port 22 rdomain ""
+2026-12-04T20:28:13+00:00 ssh sshd[46]: error: kex_exchange_identification: Connection closed by remote host
+2026-12-04T20:28:13+00:00 ssh sshd[46]: Connection closed by 10.10.20.10 port 47444
+2026-12-04T20:28:20+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:20 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:20+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:20 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:20+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:20 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:20+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:20 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:20+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:20 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:20+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:20 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:20+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:20 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:21+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:21 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:22+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:22 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:22+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:22 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:22+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:22 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:28:22+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:28:22 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:31:14+00:00 ssh sshd[191]: Connection from 10.10.10.20 port 48442 on 10.10.20.20 port 22 rdomain ""
+2026-12-04T20:31:14+00:00 ssh sshd[191]: Failed publickey for lab from 10.10.10.20 port 48442 ssh2: ED25519 SHA256:0UAjfHiNK04JzA+kLHTtUiL/vdGwO8TsgMylg53jZjw
+2026-12-04T20:31:14+00:00 ssh sshd[191]: Connection closed by authenticating user lab 10.10.10.20 port 48442 [preauth]
+2026-12-04T20:31:14+00:00 ssh sshd[193]: Connection from 10.10.10.20 port 48446 on 10.10.20.20 port 22 rdomain ""
+2026-12-04T20:31:14+00:00 ssh sshd[193]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:31:14+00:00 ssh sshd[193]: Postponed publickey for lab from 10.10.10.20 port 48446 ssh2 [preauth]
+2026-12-04T20:31:14+00:00 ssh sshd[193]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:31:14+00:00 ssh sshd[193]: Accepted publickey for lab from 10.10.10.20 port 48446 ssh2: ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w
+2026-12-04T20:31:14+00:00 ssh sshd[193]: User child is on pid 195
+2026-12-04T20:31:14+00:00 ssh sshd[195]: Starting session: command for lab from 10.10.10.20 port 48446 id 0
+2026-12-04T20:31:14+00:00 ssh sshd[195]: Close session: user lab from 10.10.10.20 port 48446 id 0
+2026-12-04T20:31:14+00:00 ssh sshd[195]: Received disconnect from 10.10.10.20 port 48446:11: disconnected by user
+2026-12-04T20:31:14+00:00 ssh sshd[195]: Disconnected from user lab 10.10.10.20 port 48446
+2026-12-04T20:31:15+00:00 fw outage-test: outage-ef01ea6d8641455ab78fc7b37007257d-fw
+2026-12-04T20:31:15+00:00 fw rsyslogd: omfwd: remote server at logger:514 seems to have closed connection. This often happens when the remote peer (or an interim system like a load balancer or firewall) shuts down or aborts a connection. Rsyslog will re-open the connection if configured to do so (we saw a generic IO Error, which usually goes along with that behaviour). [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:31:15+00:00 fw rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:31:16+00:00 fw rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Connection from 10.10.10.20 port 48460 on 10.10.20.20 port 22 rdomain ""
+2026-12-04T20:31:15+00:00 ssh rsyslogd: omfwd: remote server at logger:514 seems to have closed connection. This often happens when the remote peer (or an interim system like a load balancer or firewall) shuts down or aborts a connection. Rsyslog will re-open the connection if configured to do so (we saw a generic IO Error, which usually goes along with that behaviour). [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:31:15+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Postponed publickey for lab from 10.10.10.20 port 48460 ssh2 [preauth]
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:31:15+00:00 ssh sshd[197]: Accepted publickey for lab from 10.10.10.20 port 48460 ssh2: ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w
+2026-12-04T20:31:15+00:00 ssh sshd[197]: User child is on pid 199
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Starting session: command for lab from 10.10.10.20 port 48460 id 0
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Close session: user lab from 10.10.10.20 port 48460 id 0
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Received disconnect from 10.10.10.20 port 48460:11: disconnected by user
+2026-12-04T20:31:15+00:00 ssh sshd[199]: Disconnected from user lab 10.10.10.20 port 48460
+2026-12-04T20:31:18+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-12-04T20:31:14+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:31:14 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:31:14+00:00 web rsyslogd: omfwd: remote server at logger:514 seems to have closed connection. This often happens when the remote peer (or an interim system like a load balancer or firewall) shuts down or aborts a connection. Rsyslog will re-open the connection if configured to do so (we saw a generic IO Error, which usually goes along with that behaviour). [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:31:14+00:00 web rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:31:15+00:00 web outage-test: outage-ef01ea6d8641455ab78fc7b37007257d-web
+2026-12-04T20:31:19+00:00 web rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-12-04T20:31:19+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:31:19 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:31:20+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=20979 DF PROTO=TCP SPT=52482 DPT=443 SEQ=2917538779 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:31:21+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=20980 DF PROTO=TCP SPT=52482 DPT=443 SEQ=2917538779 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:31:22+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=20981 DF PROTO=TCP SPT=52482 DPT=443 SEQ=2917538779 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:31:23+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=20982 DF PROTO=TCP SPT=52482 DPT=443 SEQ=2917538779 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:31:23+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=56:a8:35:9f:74:b7:b6:b7:b7:df:0f:ed:08:00 SRC=10.10.10.10 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=20983 DF PROTO=TCP SPT=52482 DPT=443 SEQ=2917538779 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:31:24+00:00 ssh sshd[209]: Connection from 10.10.10.20 port 40064 on 10.10.20.20 port 22 rdomain ""
+2026-12-04T20:31:24+00:00 ssh sshd[209]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:31:24+00:00 ssh sshd[209]: Postponed publickey for lab from 10.10.10.20 port 40064 ssh2 [preauth]
+2026-12-04T20:31:24+00:00 ssh sshd[209]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:31:24+00:00 ssh sshd[209]: Accepted publickey for lab from 10.10.10.20 port 40064 ssh2: ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w
+2026-12-04T20:31:24+00:00 ssh sshd[209]: User child is on pid 211
+2026-12-04T20:31:24+00:00 ssh sshd[211]: Starting session: command for lab from 10.10.10.20 port 40064 id 0
+2026-12-04T20:31:24+00:00 ssh sshd[211]: Close session: user lab from 10.10.10.20 port 40064 id 0
+2026-12-04T20:31:24+00:00 ssh sshd[211]: Received disconnect from 10.10.10.20 port 40064:11: disconnected by user
+2026-12-04T20:31:24+00:00 ssh sshd[211]: Disconnected from user lab 10.10.10.20 port 40064
+2026-12-04T20:31:25+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:31:25 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+ rc=0

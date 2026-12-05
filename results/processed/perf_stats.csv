@@ -1,0 +1,15 @@
+run_dir,mode,completed,metric,n,failed,fail_reasons,median,p95,mean,stdev,min,max
+20261204T202813669455Z_segmented_perf,segmented,True,rtt_ms,30,0,,0.073,0.099,0.074,0.025,0.036,0.167
+20261204T202813669455Z_segmented_perf,segmented,True,tcp_connect_ms,30,0,,0.115,0.240,0.136,0.045,0.101,0.257
+20261204T202813669455Z_segmented_perf,segmented,True,tls_handshake_ms,30,0,,2.111,2.836,2.292,0.366,2.000,3.495
+20261204T202813669455Z_segmented_perf,segmented,True,https_ttfb_ms,30,0,,2.282,3.123,2.491,0.420,2.166,3.820
+20261204T202813669455Z_segmented_perf,segmented,True,https_total_ms,30,0,,2.306,3.162,2.516,0.425,2.184,3.843
+20261204T202813669455Z_segmented_perf,segmented,True,throughput_mbps,30,0,,87990.087,92623.475,86808.498,4670.043,79595.574,92930.462
+20261204T202813669455Z_segmented_perf,segmented,True,retransmits,30,0,,79.500,1952.450,326.867,686.547,0.000,2894.000
+20261205T072531039006Z_flat_perf,flat,True,rtt_ms,30,0,,0.083,0.112,0.078,0.024,0.032,0.132
+20261205T072531039006Z_flat_perf,flat,True,tcp_connect_ms,30,0,,0.101,0.203,0.125,0.041,0.093,0.226
+20261205T072531039006Z_flat_perf,flat,True,tls_handshake_ms,30,0,,2.842,3.647,2.767,0.537,1.957,3.907
+20261205T072531039006Z_flat_perf,flat,True,https_ttfb_ms,30,0,,3.072,3.909,2.985,0.574,2.112,4.143
+20261205T072531039006Z_flat_perf,flat,True,https_total_ms,30,0,,3.097,3.945,3.012,0.579,2.137,4.181
+20261205T072531039006Z_flat_perf,flat,True,throughput_mbps,30,0,,104940.405,108545.024,104507.436,3146.720,98374.974,109398.761
+20261205T072531039006Z_flat_perf,flat,True,retransmits,30,0,,0.000,19.700,3.467,13.758,0.000,68.000

@@ -1,0 +1,23 @@
+2026-11-17T20:53:13.724127+00:00 from=10.10.0.30 host=web prog=nginx 10.10.0.10 - - [17/Nov/2026:20:53:13 +0000] "GET / HTTP/1.1" 200 3 "-" "curl/7.88.1"
+2026-11-17T20:53:13.784193+00:00 from=10.10.0.30 host=web prog=nginx 10.10.0.20 - - [17/Nov/2026:20:53:13 +0000] "GET / HTTP/1.1" 200 3 "-" "curl/7.88.1"
+2026-11-17T20:53:13.835924+00:00 from=10.10.0.40 host=ssh prog=sshd Connection from 10.10.0.20 port 40412 on 10.10.0.40 port 22 rdomain ""
+2026-11-17T20:53:13.922773+00:00 from=10.10.0.40 host=ssh prog=sshd Accepted key ED25519 SHA256:Lf5wg/SmNVkiAC64zpQpb/btOZOYIuKYluiiuwwT4iw found at /home/admin/.ssh/authorized_keys:1
+2026-11-17T20:53:13.929079+00:00 from=10.10.0.40 host=ssh prog=sshd Postponed publickey for admin from 10.10.0.20 port 40412 ssh2 [preauth]
+2026-11-17T20:53:13.929134+00:00 from=10.10.0.40 host=ssh prog=sshd Accepted key ED25519 SHA256:Lf5wg/SmNVkiAC64zpQpb/btOZOYIuKYluiiuwwT4iw found at /home/admin/.ssh/authorized_keys:1
+2026-11-17T20:53:13.930575+00:00 from=10.10.0.40 host=ssh prog=sshd Accepted publickey for admin from 10.10.0.20 port 40412 ssh2: ED25519 SHA256:Lf5wg/SmNVkiAC64zpQpb/btOZOYIuKYluiiuwwT4iw
+2026-11-17T20:53:13.936464+00:00 from=10.10.0.40 host=ssh prog=sshd User child is on pid 44
+2026-11-17T20:53:13.977325+00:00 from=10.10.0.40 host=ssh prog=sshd Starting session: command for admin from 10.10.0.20 port 40412 id 0
+2026-11-17T20:53:13.978289+00:00 from=10.10.0.40 host=ssh prog=sshd Received disconnect from 10.10.0.20 port 40412:11: disconnected by user
+2026-11-17T20:53:13.978349+00:00 from=10.10.0.40 host=ssh prog=sshd Disconnected from user admin 10.10.0.20 port 40412
+2026-11-17T20:53:15.217080+00:00 from=10.10.0.40 host=ssh prog=sshd Connection from 10.10.0.20 port 40422 on 10.10.0.40 port 22 rdomain ""
+2026-11-17T20:53:15.303654+00:00 from=10.10.0.40 host=ssh prog=sshd Failed publickey for admin from 10.10.0.20 port 40422 ssh2: ED25519 SHA256:GT0Rg8mKY787SbThgxkdQ9Q3l5Y8SMxB3Qx5c7avu/Y
+2026-11-17T20:53:15.309493+00:00 from=10.10.0.40 host=ssh prog=sshd Connection closed by authenticating user admin 10.10.0.20 port 40422 [preauth]
+2026-11-17T20:53:15.363538+00:00 from=10.10.0.40 host=ssh prog=sshd Connection from 10.10.0.10 port 33828 on 10.10.0.40 port 22 rdomain ""
+2026-11-17T20:53:15.449672+00:00 from=10.10.0.40 host=ssh prog=sshd Failed publickey for admin from 10.10.0.10 port 33828 ssh2: ED25519 SHA256:yNLrzvXRlzFcRmHXOXOSjCWxvxfI8lzy9XsL4BxrZjI
+2026-11-17T20:53:15.455933+00:00 from=10.10.0.40 host=ssh prog=sshd Connection closed by authenticating user admin 10.10.0.10 port 33828 [preauth]
+2026-11-17T20:53:15.507075+00:00 from=10.10.0.40 host=ssh prog=sshd Connection from 10.10.0.10 port 33838 on 10.10.0.40 port 22 rdomain ""
+2026-11-17T20:53:15.507105+00:00 from=10.10.0.40 host=ssh prog=sshd error: kex_exchange_identification: Connection closed by remote host
+2026-11-17T20:53:15.507109+00:00 from=10.10.0.40 host=ssh prog=sshd Connection closed by 10.10.0.10 port 33838
+2026-11-17T20:53:20.215791+00:00 from=10.10.0.40 host=ssh prog=sshd Connection from 10.10.0.30 port 44766 on 10.10.0.40 port 22 rdomain ""
+2026-11-17T20:53:20.215827+00:00 from=10.10.0.40 host=ssh prog=sshd error: kex_exchange_identification: Connection closed by remote host
+2026-11-17T20:53:20.215831+00:00 from=10.10.0.40 host=ssh prog=sshd Connection closed by 10.10.0.30 port 44766

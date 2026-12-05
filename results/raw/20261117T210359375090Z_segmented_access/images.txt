@@ -1,0 +1,7 @@
+CONTAINER           REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+cpts455-admin-1     cpts455-admin       latest              linux/amd64         470485c28b7b        146MB               2 minutes ago
+cpts455-client-1    cpts455-client      latest              linux/amd64         4c4d3ad7afa4        146MB               2 minutes ago
+cpts455-fw-1        cpts455-fw          latest              linux/amd64         e6f888fdbef8        142MB               2 minutes ago
+cpts455-logger-1    cpts455-logger      latest              linux/amd64         49239c9e7f45        135MB               2 minutes ago
+cpts455-ssh-1       cpts455-ssh         latest              linux/amd64         024b037502bd        151MB               About a minute ago
+cpts455-web-1       cpts455-web         latest              linux/amd64         f701432c9fa5        139MB               2 minutes ago

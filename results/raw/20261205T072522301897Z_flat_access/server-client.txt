@@ -1,0 +1,1 @@
+nc: connect to client (10.10.0.10) port 22 (tcp) failed: Connection refused

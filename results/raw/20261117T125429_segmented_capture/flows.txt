@@ -1,0 +1,8 @@
+2026-11-17T20:54:32Z 1 client->web https (P01, expect allowed)
+   http 200
+2026-11-17T20:54:33Z 2 client->ssh tcp/22 (D01, expect dropped at fw)
+   rc=124 (124 = timed out)
+2026-11-17T20:54:38Z 3 admin->ssh ssh with admin key (P03, expect allowed)
+   logged in to ssh
+2026-11-17T20:54:39Z 4 client->logger syslog (P04, expect allowed)
+   sent

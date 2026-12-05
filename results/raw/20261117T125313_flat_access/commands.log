@@ -1,0 +1,187 @@
+### A01 client -> web (https)
+rc=0 elapsed_ms=42.4
+--- stdout
+200
+--- stderr
+
+
+### A02 admin -> web (https)
+rc=0 elapsed_ms=60.0
+--- stdout
+200
+--- stderr
+
+
+### A03 admin -> ssh (ssh)
+rc=0 elapsed_ms=195.8
+--- stdout
+
+--- stderr
+
+
+### A04 client -> logger (tcp)
+rc=0 elapsed_ms=37.1
+--- stdout
+
+--- stderr
+
+
+### A05 web -> logger (tcp)
+rc=0 elapsed_ms=40.3
+--- stdout
+
+--- stderr
+
+
+### A06 ssh -> logger (tcp)
+rc=0 elapsed_ms=49.2
+--- stdout
+
+--- stderr
+
+
+### A07 client -> web (icmp)
+rc=0 elapsed_ms=1053.0
+--- stdout
+PING web (10.10.0.30) 56(84) bytes of data.
+64 bytes from 10.10.0.30: icmp_seq=1 ttl=64 time=0.034 ms
+64 bytes from 10.10.0.30: icmp_seq=2 ttl=64 time=0.059 ms
+
+--- web ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1008ms
+rtt min/avg/max/mdev = 0.034/0.046/0.059/0.012 ms
+
+--- stderr
+
+
+### S01 admin -> ssh (ssh)
+rc=255 elapsed_ms=150.9
+--- stdout
+
+--- stderr
+admin@ssh: Permission denied (publickey).
+
+
+### S02 client -> ssh (ssh)
+rc=255 elapsed_ms=148.8
+--- stdout
+
+--- stderr
+admin@ssh: Permission denied (publickey).
+
+
+### D01a client -> ssh (tcp)
+rc=0 elapsed_ms=45.5
+--- stdout
+
+--- stderr
+
+
+### D02a web -> client (tcp)
+rc=1 elapsed_ms=56.8
+--- stdout
+
+--- stderr
+bash: connect: Connection refused
+bash: line 1: /dev/tcp/client/22: Connection refused
+
+
+### D02b ssh -> admin (icmp)
+rc=0 elapsed_ms=1071.5
+--- stdout
+PING admin (10.10.0.20) 56(84) bytes of data.
+64 bytes from 10.10.0.20: icmp_seq=1 ttl=64 time=0.049 ms
+64 bytes from 10.10.0.20: icmp_seq=2 ttl=64 time=0.083 ms
+
+--- admin ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1019ms
+rtt min/avg/max/mdev = 0.049/0.066/0.083/0.017 ms
+
+--- stderr
+
+
+### D03a client -> admin (tcp)
+rc=1 elapsed_ms=54.9
+--- stdout
+
+--- stderr
+bash: connect: Connection refused
+bash: line 1: /dev/tcp/admin/22: Connection refused
+
+
+### D03b client -> admin (icmp)
+rc=0 elapsed_ms=1097.9
+--- stdout
+PING admin (10.10.0.20) 56(84) bytes of data.
+64 bytes from 10.10.0.20: icmp_seq=1 ttl=64 time=0.052 ms
+64 bytes from 10.10.0.20: icmp_seq=2 ttl=64 time=0.099 ms
+
+--- admin ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1042ms
+rtt min/avg/max/mdev = 0.052/0.075/0.099/0.023 ms
+
+--- stderr
+
+
+### D04a client -> logger (tcp)
+rc=1 elapsed_ms=50.0
+--- stdout
+
+--- stderr
+bash: connect: Connection refused
+bash: line 1: /dev/tcp/logger/22: Connection refused
+
+
+### D04b web -> logger (icmp)
+rc=0 elapsed_ms=1100.2
+--- stdout
+PING logger (10.10.0.50) 56(84) bytes of data.
+64 bytes from 10.10.0.50: icmp_seq=1 ttl=64 time=0.042 ms
+64 bytes from 10.10.0.50: icmp_seq=2 ttl=64 time=0.076 ms
+
+--- logger ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1040ms
+rtt min/avg/max/mdev = 0.042/0.059/0.076/0.017 ms
+
+--- stderr
+
+
+### L01 client -> web (tcp)
+rc=1 elapsed_ms=57.8
+--- stdout
+
+--- stderr
+bash: connect: Connection refused
+bash: line 1: /dev/tcp/web/22: Connection refused
+
+
+### L02 client -> web (tcp)
+rc=1 elapsed_ms=48.0
+--- stdout
+
+--- stderr
+bash: connect: Connection refused
+bash: line 1: /dev/tcp/web/80: Connection refused
+
+
+### L03 client -> ssh (icmp)
+rc=0 elapsed_ms=1112.2
+--- stdout
+PING ssh (10.10.0.40) 56(84) bytes of data.
+64 bytes from 10.10.0.40: icmp_seq=1 ttl=64 time=0.037 ms
+64 bytes from 10.10.0.40: icmp_seq=2 ttl=64 time=0.072 ms
+
+--- ssh ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1064ms
+rtt min/avg/max/mdev = 0.037/0.054/0.072/0.017 ms
+
+--- stderr
+
+
+### L04 web -> ssh (tcp)
+rc=0 elapsed_ms=59.4
+--- stdout
+
+--- stderr
+
+

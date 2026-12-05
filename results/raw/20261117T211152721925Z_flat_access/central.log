@@ -1,0 +1,17 @@
+2026-11-17T21:11:40+00:00 web rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="7" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:11:41+00:00 ssh rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="9" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:11:41+00:00 ssh sshd[10]: Server listening on 0.0.0.0 port 22.
+2026-11-17T21:11:41+00:00 ssh sshd[10]: Server listening on :: port 22.
+2026-11-17T21:11:53+00:00 web web nginx_access: 10.10.0.10 - - [17/Nov/2026:21:11:53 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-11-17T21:11:54+00:00 ssh sshd[22]: Connection from 10.10.0.20 port 51656 on 10.10.0.40 port 22 rdomain ""
+2026-11-17T21:11:55+00:00 ssh sshd[22]: Accepted key ED25519 SHA256:4vLmGTgMP9zLRNxrCiB8/wvgswKqGYOeC1btPE9150c found at /etc/ssh/lab_authorized_keys:1
+2026-11-17T21:11:55+00:00 ssh sshd[22]: Postponed publickey for lab from 10.10.0.20 port 51656 ssh2 [preauth]
+2026-11-17T21:11:55+00:00 ssh sshd[22]: Accepted key ED25519 SHA256:4vLmGTgMP9zLRNxrCiB8/wvgswKqGYOeC1btPE9150c found at /etc/ssh/lab_authorized_keys:1
+2026-11-17T21:11:55+00:00 ssh sshd[22]: Accepted publickey for lab from 10.10.0.20 port 51656 ssh2: ED25519 SHA256:4vLmGTgMP9zLRNxrCiB8/wvgswKqGYOeC1btPE9150c
+2026-11-17T21:11:55+00:00 ssh sshd[22]: User child is on pid 24
+2026-11-17T21:11:55+00:00 ssh sshd[24]: Starting session: command for lab from 10.10.0.20 port 51656 id 0
+2026-11-17T21:11:55+00:00 ssh sshd[24]: Received disconnect from 10.10.0.20 port 51656:11: disconnected by user
+2026-11-17T21:11:55+00:00 ssh sshd[24]: Disconnected from user lab 10.10.0.20 port 51656
+2026-11-17T21:11:58+00:00 ssh sshd[32]: Connection from 10.10.0.10 port 57108 on 10.10.0.40 port 22 rdomain ""
+2026-11-17T21:11:58+00:00 ssh sshd[32]: error: kex_exchange_identification: Connection closed by remote host
+2026-11-17T21:11:58+00:00 ssh sshd[32]: Connection closed by 10.10.0.10 port 57108

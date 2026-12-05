@@ -1,0 +1,63 @@
+2026-12-04T20:25:42+00:00 fw rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="10" x-info="https://www.rsyslog.com"] start
+2026-12-04T20:25:42+00:00 ssh rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="9" x-info="https://www.rsyslog.com"] start
+2026-12-04T20:25:42+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:42+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:25:42+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:42+00:00 ssh sshd[10]: Server listening on 0.0.0.0 port 22.
+2026-12-04T20:25:42+00:00 ssh sshd[10]: Server listening on :: port 22.
+2026-12-04T20:25:43+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:44+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:45+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:46+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:47+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:48+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:49+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:50+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:51+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:52+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:42+00:00 ssh rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="9" x-info="https://www.rsyslog.com"] start
+2026-12-04T20:25:53+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-12-04T20:25:42+00:00 web rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="8" x-info="https://www.rsyslog.com"] start
+2026-12-04T20:25:42+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:42+00:00 web rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-12-04T20:25:42+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:43+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:44+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:45+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:46+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:47+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:48+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:49+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:50+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:51+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:52+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-12-04T20:25:42+00:00 web rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="8" x-info="https://www.rsyslog.com"] start
+2026-12-04T20:25:53+00:00 web rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-12-04T20:25:59+00:00 web web nginx_access: 10.10.10.10 - - [04/Dec/2026:20:25:59 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-12-04T20:25:59+00:00 ssh sshd[28]: Connection from 10.10.10.20 port 53938 on 10.10.20.20 port 22 rdomain ""
+2026-12-04T20:25:59+00:00 ssh sshd[28]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:25:59+00:00 ssh sshd[28]: Postponed publickey for lab from 10.10.10.20 port 53938 ssh2 [preauth]
+2026-12-04T20:25:59+00:00 ssh sshd[28]: Accepted key ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w found at /etc/ssh/lab_authorized_keys:1
+2026-12-04T20:25:59+00:00 ssh sshd[28]: Accepted publickey for lab from 10.10.10.20 port 53938 ssh2: ED25519 SHA256:s+SapjfLr9Esxe36Xh7JnuEk5aWLnWUniaqZHe9MC1w
+2026-12-04T20:25:59+00:00 ssh sshd[28]: User child is on pid 30
+2026-12-04T20:25:59+00:00 ssh sshd[30]: Starting session: command for lab from 10.10.10.20 port 53938 id 0
+2026-12-04T20:25:59+00:00 ssh sshd[30]: Received disconnect from 10.10.10.20 port 53938:11: disconnected by user
+2026-12-04T20:25:59+00:00 ssh sshd[30]: Disconnected from user lab 10.10.10.20 port 53938
+2026-12-04T20:26:01+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=8e:38:97:88:5a:01:76:10:7e:74:7f:4a:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=1418 DF PROTO=TCP SPT=38490 DPT=22 SEQ=3376136869 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:02+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=8e:38:97:88:5a:01:76:10:7e:74:7f:4a:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=1419 DF PROTO=TCP SPT=38490 DPT=22 SEQ=3376136869 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:03+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=8e:38:97:88:5a:01:76:10:7e:74:7f:4a:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=1420 DF PROTO=TCP SPT=38490 DPT=22 SEQ=3376136869 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:04+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-mgmt MAC=8e:38:97:88:5a:01:76:10:7e:74:7f:4a:08:00 SRC=10.10.10.10 DST=10.10.30.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=29839 DF PROTO=TCP SPT=39198 DPT=514 SEQ=3148872379 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:05+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-mgmt MAC=8e:38:97:88:5a:01:76:10:7e:74:7f:4a:08:00 SRC=10.10.10.10 DST=10.10.30.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=29840 DF PROTO=TCP SPT=39198 DPT=514 SEQ=3148872379 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:05+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-mgmt MAC=8e:38:97:88:5a:01:76:10:7e:74:7f:4a:08:00 SRC=10.10.10.10 DST=10.10.30.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=29841 DF PROTO=TCP SPT=39198 DPT=514 SEQ=3148872379 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:07+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=8e:38:97:88:5a:01:de:1f:1b:04:7e:8e:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=38529 DF PROTO=TCP SPT=56566 DPT=443 SEQ=3897717869 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:08+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=8e:38:97:88:5a:01:de:1f:1b:04:7e:8e:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=38530 DF PROTO=TCP SPT=56566 DPT=443 SEQ=3897717869 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:09+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=8e:38:97:88:5a:01:de:1f:1b:04:7e:8e:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=38531 DF PROTO=TCP SPT=56566 DPT=443 SEQ=3897717869 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:10+00:00 fw ulogd[11]: ZT-DENY  IN=fw-server OUT=fw-user MAC=c6:bc:f0:e6:ac:21:9e:94:7f:5f:8f:d9:08:00 SRC=10.10.20.10 DST=10.10.10.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=10410 DF PROTO=TCP SPT=60246 DPT=22 SEQ=4283806471 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:11+00:00 fw ulogd[11]: ZT-DENY  IN=fw-server OUT=fw-user MAC=c6:bc:f0:e6:ac:21:9e:94:7f:5f:8f:d9:08:00 SRC=10.10.20.10 DST=10.10.10.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=10411 DF PROTO=TCP SPT=60246 DPT=22 SEQ=4283806471 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:12+00:00 fw ulogd[11]: ZT-DENY  IN=fw-server OUT=fw-user MAC=c6:bc:f0:e6:ac:21:9e:94:7f:5f:8f:d9:08:00 SRC=10.10.20.10 DST=10.10.10.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=10412 DF PROTO=TCP SPT=60246 DPT=22 SEQ=4283806471 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:13+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=8e:38:97:88:5a:01:de:1f:1b:04:7e:8e:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=58063 DF PROTO=TCP SPT=34784 DPT=5201 SEQ=1537368747 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:14+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=8e:38:97:88:5a:01:de:1f:1b:04:7e:8e:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=58064 DF PROTO=TCP SPT=34784 DPT=5201 SEQ=1537368747 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:15+00:00 fw ulogd[11]: ZT-DENY  IN=fw-user OUT=fw-server MAC=8e:38:97:88:5a:01:de:1f:1b:04:7e:8e:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=58065 DF PROTO=TCP SPT=34784 DPT=5201 SEQ=1537368747 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-12-04T20:26:15+00:00 ssh sshd[54]: Connection from 10.10.20.10 port 44742 on 10.10.20.20 port 22 rdomain ""
+2026-12-04T20:26:15+00:00 ssh sshd[54]: error: kex_exchange_identification: Connection closed by remote host
+2026-12-04T20:26:15+00:00 ssh sshd[54]: Connection closed by 10.10.20.10 port 44742

@@ -1,0 +1,1 @@
+nc: connect to ssh (10.10.20.20) port 22 (tcp) timed out: Operation now in progress

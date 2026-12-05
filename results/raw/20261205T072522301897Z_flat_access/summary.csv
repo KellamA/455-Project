@@ -1,0 +1,15 @@
+id,policy,source,target,port,expected,observed,exit_code
+client-https,P01,client,web,443,success,success,0
+admin-ssh,P02,admin,ssh,22,success,success,0
+web-logging,P03,web,logger,514,success,success,0
+ssh-logging,P03,ssh,logger,514,success,success,0
+client-ssh,P06,client,ssh,22,success,success,0
+client-logging,P06,client,logger,514,success,success,0
+admin-web,P06,admin,web,443,success,success,0
+server-client,P06,web,client,22,refused,refused,1
+client-rtt,P07,client,web,,success,success,0
+client-perf-port,P08,client,web,5201,refused,refused,1
+admin-perf-port,P06,admin,web,5201,refused,refused,1
+client-admin,D03,client,admin,22,refused,refused,1
+client-admin-ping,D03,client,admin,,success,success,0
+web-ssh,D09,web,ssh,22,success,success,0

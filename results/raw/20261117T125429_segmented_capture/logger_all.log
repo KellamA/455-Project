@@ -1,0 +1,18 @@
+2026-11-17T20:54:32.217672+00:00 from=10.10.20.10 host=web prog=nginx 10.10.10.10 - - [17/Nov/2026:20:54:32 +0000] "GET / HTTP/1.1" 200 3 "-" "curl/7.88.1"
+2026-11-17T20:54:34.325677+00:00 from=10.10.30.1 host=fw prog=ulogd ZT-DENY forward:  IN=eth2 OUT=eth1 MAC=12:75:b7:4f:b6:5e:4a:83:86:31:22:88:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=35537 DF PROTO=TCP SPT=56476 DPT=22 SEQ=2579614200 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T20:54:35.349844+00:00 from=10.10.30.1 host=fw prog=ulogd ZT-DENY forward:  IN=eth2 OUT=eth1 MAC=12:75:b7:4f:b6:5e:4a:83:86:31:22:88:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=35538 DF PROTO=TCP SPT=56476 DPT=22 SEQ=2579614200 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T20:54:36.373578+00:00 from=10.10.30.1 host=fw prog=ulogd ZT-DENY forward:  IN=eth2 OUT=eth1 MAC=12:75:b7:4f:b6:5e:4a:83:86:31:22:88:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=35539 DF PROTO=TCP SPT=56476 DPT=22 SEQ=2579614200 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T20:54:37.398888+00:00 from=10.10.30.1 host=fw prog=ulogd ZT-DENY forward:  IN=eth2 OUT=eth1 MAC=12:75:b7:4f:b6:5e:4a:83:86:31:22:88:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=35540 DF PROTO=TCP SPT=56476 DPT=22 SEQ=2579614200 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T20:54:38.364295+00:00 from=10.10.20.20 host=ssh prog=sshd Connection from 10.10.10.20 port 40792 on 10.10.20.20 port 22 rdomain ""
+2026-11-17T20:54:38.449697+00:00 from=10.10.20.20 host=ssh prog=sshd Accepted key ED25519 SHA256:Lf5wg/SmNVkiAC64zpQpb/btOZOYIuKYluiiuwwT4iw found at /home/admin/.ssh/authorized_keys:1
+2026-11-17T20:54:38.455562+00:00 from=10.10.20.20 host=ssh prog=sshd Postponed publickey for admin from 10.10.10.20 port 40792 ssh2 [preauth]
+2026-11-17T20:54:38.455608+00:00 from=10.10.20.20 host=ssh prog=sshd Accepted key ED25519 SHA256:Lf5wg/SmNVkiAC64zpQpb/btOZOYIuKYluiiuwwT4iw found at /home/admin/.ssh/authorized_keys:1
+2026-11-17T20:54:38.457080+00:00 from=10.10.20.20 host=ssh prog=sshd Accepted publickey for admin from 10.10.10.20 port 40792 ssh2: ED25519 SHA256:Lf5wg/SmNVkiAC64zpQpb/btOZOYIuKYluiiuwwT4iw
+2026-11-17T20:54:38.462924+00:00 from=10.10.20.20 host=ssh prog=sshd User child is on pid 75
+2026-11-17T20:54:38.503705+00:00 from=10.10.20.20 host=ssh prog=sshd Starting session: command for admin from 10.10.10.20 port 40792 id 0
+2026-11-17T20:54:38.505036+00:00 from=10.10.20.20 host=ssh prog=sshd Received disconnect from 10.10.10.20 port 40792:11: disconnected by user
+2026-11-17T20:54:38.505098+00:00 from=10.10.20.20 host=ssh prog=sshd Disconnected from user admin 10.10.10.20 port 40792
+2026-11-17T20:54:39.569527+00:00 from=10.10.10.10 host=client prog=zt-capture capture marker from client
+2026-11-17T20:54:39.569764+00:00 from=10.10.10.10 host=client prog=rsyslogd omfwd: remote server at 10.10.30.10:514 seems to have closed connection. This often happens when the remote peer (or an interim system like a load balancer or firewall) shuts down or aborts a connection. Rsyslog will re-open the connection if configured to do so (we saw a generic IO Error, which usually goes along with that behaviour). [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T20:54:39.569781+00:00 from=10.10.10.10 host=client prog=rsyslogd action 'action-1-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-11-17T20:54:39.569920+00:00 from=10.10.10.10 host=client prog=rsyslogd action 'action-1-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]

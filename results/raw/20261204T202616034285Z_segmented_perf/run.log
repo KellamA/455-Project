@@ -1,0 +1,6 @@
+2026-12-04T20:26:16.034+00:00 perf run start mode=segmented runs=30 warmup=3 tools=['ping', 'curl', 'iperf3']
+2026-12-04T20:26:16.034+00:00 $ docker exec fb6179dc55ba nft -s list table inet lab
+2026-12-04T20:26:16.073+00:00   rc=0
+2026-12-04T20:26:16.174+00:00 $ docker run -d --name cpts455-perf-client-826485d62cc84b418393a5f67987d347 --network container:e4e3e1547d5f -v /project/secrets/ca.pem:/run/perf/ca.pem:ro zt-perf:latest sleep infinity
+2026-12-04T20:26:16.510+00:00   rc=126
+2026-12-04T20:26:16.613+00:00 perf run end completed=False

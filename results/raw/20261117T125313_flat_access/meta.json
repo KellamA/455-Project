@@ -1,0 +1,36 @@
+{
+  "test": "access",
+  "mode": "flat",
+  "timestamp": "2026-11-17T20:53:13.494043+00:00",
+  "run_count": 1,
+  "git": {
+    "commit": "b3cd99586ec59281f0c147f380e470c76b1db35b",
+    "branch": "kellam/ssh-logging",
+    "dirty": false
+  },
+  "host": {
+    "docker_version": "29.3.1",
+    "docker_kernel": "6.12.76-linuxkit",
+    "docker_ncpu": "18",
+    "docker_mem_bytes": "8214757376",
+    "docker_os": "Docker Desktop",
+    "host_os": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "host_machine": "arm64",
+    "host_cpu_count": 18,
+    "image_id": "sha256:7c37d7040d514f10d5e2d16191889eebe939ac61b362983cd1363c358699f7a3",
+    "other_running_containers": [
+      "supabase_auth_ytc-gh-1390-f374f50b62504800",
+      "supabase_db_ytc-gh-1390-f374f50b62504800",
+      "supabase_inbucket_ytc-gh-1390-f374f50b62504800",
+      "supabase_kong_ytc-gh-1390-f374f50b62504800",
+      "supabase_pg_meta_ytc-gh-1390-f374f50b62504800",
+      "supabase_realtime_ytc-gh-1390-f374f50b62504800",
+      "supabase_rest_ytc-gh-1390-f374f50b62504800",
+      "supabase_storage_ytc-gh-1390-f374f50b62504800",
+      "supabase_studio_ytc-gh-1390-f374f50b62504800"
+    ]
+  },
+  "nft_ruleset_sha256": null,
+  "cases_file": "tests/cases.yaml",
+  "case_count": 21
+}

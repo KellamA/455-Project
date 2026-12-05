@@ -1,0 +1,39 @@
+2026-11-17T21:03:28+00:00 web rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="8" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:03:28+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:03:28+00:00 web rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-11-17T21:03:28+00:00 web rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:03:58+00:00 web rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-11-17T21:03:28+00:00 web rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="8" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:04:00+00:00 web web nginx_access: 10.10.10.10 - - [17/Nov/2026:21:04:00 +0000] "GET / HTTP/1.1" 200 23 "-" "curl/7.88.1"
+2026-11-17T21:03:30+00:00 fw rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="11" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:03:31+00:00 fw rsyslogd: cannot connect to logger:514: Connection refused [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:03:31+00:00 fw rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-11-17T21:03:31+00:00 fw rsyslogd: cannot connect to logger:514: Connection refused [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:04:01+00:00 fw rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-11-17T21:03:30+00:00 fw rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="11" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:03:35+00:00 ssh rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="9" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:03:35+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:03:35+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' suspended (module 'builtin:omfwd'), retry 0. There should be messages before this one giving the reason for suspension. [v8.2302.0 try https://www.rsyslog.com/e/2007 ]
+2026-11-17T21:03:35+00:00 ssh rsyslogd: cannot connect to logger:514: Network is unreachable [v8.2302.0 try https://www.rsyslog.com/e/2027 ]
+2026-11-17T21:03:35+00:00 ssh sshd[10]: Server listening on 0.0.0.0 port 22.
+2026-11-17T21:03:35+00:00 ssh sshd[10]: Server listening on :: port 22.
+2026-11-17T21:04:01+00:00 ssh sshd[36]: Connection from 10.10.10.20 port 37226 on 10.10.20.20 port 22 rdomain ""
+2026-11-17T21:04:03+00:00 ssh sshd[36]: Accepted key ED25519 SHA256:4vLmGTgMP9zLRNxrCiB8/wvgswKqGYOeC1btPE9150c found at /etc/ssh/lab_authorized_keys:1
+2026-11-17T21:04:03+00:00 ssh sshd[36]: Postponed publickey for lab from 10.10.10.20 port 37226 ssh2 [preauth]
+2026-11-17T21:04:03+00:00 ssh sshd[36]: Accepted key ED25519 SHA256:4vLmGTgMP9zLRNxrCiB8/wvgswKqGYOeC1btPE9150c found at /etc/ssh/lab_authorized_keys:1
+2026-11-17T21:04:03+00:00 ssh sshd[36]: Accepted publickey for lab from 10.10.10.20 port 37226 ssh2: ED25519 SHA256:4vLmGTgMP9zLRNxrCiB8/wvgswKqGYOeC1btPE9150c
+2026-11-17T21:04:03+00:00 ssh sshd[36]: User child is on pid 38
+2026-11-17T21:04:03+00:00 ssh sshd[38]: Starting session: command for lab from 10.10.10.20 port 37226 id 0
+2026-11-17T21:04:03+00:00 ssh sshd[38]: Close session: user lab from 10.10.10.20 port 37226 id 0
+2026-11-17T21:04:03+00:00 ssh sshd[38]: Received disconnect from 10.10.10.20 port 37226:11: disconnected by user
+2026-11-17T21:04:03+00:00 ssh sshd[38]: Disconnected from user lab 10.10.10.20 port 37226
+2026-11-17T21:03:35+00:00 ssh rsyslogd: [origin software="rsyslogd" swVersion="8.2302.0" x-pid="9" x-info="https://www.rsyslog.com"] start
+2026-11-17T21:04:05+00:00 ssh rsyslogd: action 'action-0-builtin:omfwd' resumed (module 'builtin:omfwd') [v8.2302.0 try https://www.rsyslog.com/e/2359 ]
+2026-11-17T21:04:07+00:00 fw ulogd[12]: ZT-DENY  IN=fw-user OUT=fw-server MAC=1e:6f:91:5b:40:9d:1a:04:4f:44:83:00:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=3177 DF PROTO=TCP SPT=55192 DPT=22 SEQ=3478641176 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:04:08+00:00 fw ulogd[12]: ZT-DENY  IN=fw-user OUT=fw-server MAC=1e:6f:91:5b:40:9d:1a:04:4f:44:83:00:08:00 SRC=10.10.10.10 DST=10.10.20.20 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=3178 DF PROTO=TCP SPT=55192 DPT=22 SEQ=3478641176 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:04:11+00:00 fw ulogd[12]: ZT-DENY  IN=fw-user OUT=fw-mgmt MAC=1e:6f:91:5b:40:9d:1a:04:4f:44:83:00:08:00 SRC=10.10.10.10 DST=10.10.30.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=40965 DF PROTO=TCP SPT=40784 DPT=514 SEQ=3417595379 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:04:12+00:00 fw ulogd[12]: ZT-DENY  IN=fw-user OUT=fw-mgmt MAC=1e:6f:91:5b:40:9d:1a:04:4f:44:83:00:08:00 SRC=10.10.10.10 DST=10.10.30.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=40966 DF PROTO=TCP SPT=40784 DPT=514 SEQ=3417595379 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:04:15+00:00 fw ulogd[12]: ZT-DENY  IN=fw-user OUT=fw-server MAC=1e:6f:91:5b:40:9d:b6:b4:61:31:aa:4c:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=34643 DF PROTO=TCP SPT=35274 DPT=443 SEQ=3087392476 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:04:16+00:00 fw ulogd[12]: ZT-DENY  IN=fw-user OUT=fw-server MAC=1e:6f:91:5b:40:9d:b6:b4:61:31:aa:4c:08:00 SRC=10.10.10.20 DST=10.10.20.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=34644 DF PROTO=TCP SPT=35274 DPT=443 SEQ=3087392476 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:04:19+00:00 fw ulogd[12]: ZT-DENY  IN=fw-server OUT=fw-user MAC=86:e4:ab:0d:a2:53:2e:5c:a3:92:5e:64:08:00 SRC=10.10.20.10 DST=10.10.10.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=5494 DF PROTO=TCP SPT=37384 DPT=22 SEQ=2431964714 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 
+2026-11-17T21:04:20+00:00 fw ulogd[12]: ZT-DENY  IN=fw-server OUT=fw-user MAC=86:e4:ab:0d:a2:53:2e:5c:a3:92:5e:64:08:00 SRC=10.10.20.10 DST=10.10.10.10 LEN=60 TOS=00 PREC=0x00 TTL=63 ID=5495 DF PROTO=TCP SPT=37384 DPT=22 SEQ=2431964714 ACK=0 WINDOW=64240 SYN URGP=0 MARK=0x0 

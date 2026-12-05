@@ -1,0 +1,1 @@
+Connection to ssh (10.10.20.20) 22 port [tcp/*] succeeded!

@@ -1,0 +1,10 @@
+run_dir,case,policy,source,target,expected,observed,detail
+20261117T125327_segmented_access,D03a,D03,client,admin,block,reach,refused
+20261117T125327_segmented_access,D03b,D03,client,admin,block,reach,echo-reply
+20261117T125327_segmented_access,L04,D99,web,ssh,block,reach,open
+20261204T202559331705Z_segmented_access,client-admin,D03,client,admin,timeout,refused,
+20261204T202559331705Z_segmented_access,client-admin-ping,D03,client,admin,timeout,success,
+20261204T202559331705Z_segmented_access,web-ssh,D09,web,ssh,timeout,success,
+20261204T202756915224Z_segmented_access,client-admin,D03,client,admin,timeout,refused,
+20261204T202756915224Z_segmented_access,client-admin-ping,D03,client,admin,timeout,success,
+20261204T202756915224Z_segmented_access,web-ssh,D09,web,ssh,timeout,success,

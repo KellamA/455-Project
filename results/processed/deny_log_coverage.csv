@@ -1,0 +1,9 @@
+run,case,source_ip,target_ip,protocol,port,observed,matching_log_packets
+20261204T202756915224Z_segmented_access,client-ssh,10.10.10.10,10.10.20.20,TCP,22,timeout,3
+20261204T202756915224Z_segmented_access,client-logging,10.10.10.10,10.10.30.10,TCP,514,timeout,3
+20261204T202756915224Z_segmented_access,admin-web,10.10.10.20,10.10.20.10,TCP,443,timeout,3
+20261204T202756915224Z_segmented_access,server-client,10.10.20.10,10.10.10.10,TCP,22,timeout,3
+20261204T202756915224Z_segmented_access,admin-perf-port,10.10.10.20,10.10.20.10,TCP,5201,timeout,3
+20261204T202756915224Z_segmented_access,client-admin,10.10.10.10,10.10.10.20,TCP,22,refused,0
+20261204T202756915224Z_segmented_access,client-admin-ping,10.10.10.10,10.10.10.20,ICMP,,success,0
+20261204T202756915224Z_segmented_access,web-ssh,10.10.20.10,10.10.20.20,TCP,22,success,0

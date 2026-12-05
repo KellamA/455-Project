@@ -1,0 +1,8 @@
+metric,label,unit,flat_n,flat_failed,flat_median,flat_p95,seg_n,seg_failed,seg_median,seg_p95,median_diff,median_diff_pct,seg_fail_reasons
+rtt_ms,ICMP round-trip time,ms,30,0,0.083,0.112,30,0,0.073,0.099,-0.010,-11.515,
+tcp_connect_ms,TCP connect time,ms,30,0,0.101,0.203,30,0,0.115,0.240,0.014,14.428,
+tls_handshake_ms,TLS handshake time,ms,30,0,2.842,3.647,30,0,2.111,2.836,-0.731,-25.721,
+https_ttfb_ms,HTTPS time to first byte,ms,30,0,3.072,3.909,30,0,2.282,3.123,-0.790,-25.700,
+https_total_ms,HTTPS request total time,ms,30,0,3.097,3.945,30,0,2.306,3.162,-0.791,-25.541,
+throughput_mbps,TCP throughput (iperf3),Mbit/s,30,0,104940.405,108545.024,30,0,87990.087,92623.475,-16950.318,-16.152,
+retransmits,TCP retransmits per iperf3 run,count,30,0,0.000,19.700,30,0,79.500,1952.450,79.500,,

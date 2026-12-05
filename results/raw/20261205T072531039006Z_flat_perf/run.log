@@ -1,0 +1,150 @@
+2026-12-05T07:25:31.039+00:00 perf run start mode=flat runs=30 warmup=3 tools=['ping', 'curl', 'iperf3']
+2026-12-05T07:25:31.265+00:00 $ docker exec 38e9d4ae5aa6 ping -n -c 33 -i 0.2 -W 2 10.10.0.30
+2026-12-05T07:25:37.959+00:00   rc=0
+2026-12-05T07:25:37.959+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.010+00:00   rc=0
+2026-12-05T07:25:38.010+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.058+00:00   rc=0
+2026-12-05T07:25:38.058+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.107+00:00   rc=0
+2026-12-05T07:25:38.108+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.161+00:00   rc=0
+2026-12-05T07:25:38.161+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.207+00:00   rc=0
+2026-12-05T07:25:38.207+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.257+00:00   rc=0
+2026-12-05T07:25:38.257+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.298+00:00   rc=0
+2026-12-05T07:25:38.298+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.343+00:00   rc=0
+2026-12-05T07:25:38.343+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.380+00:00   rc=0
+2026-12-05T07:25:38.380+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.418+00:00   rc=0
+2026-12-05T07:25:38.418+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.467+00:00   rc=0
+2026-12-05T07:25:38.467+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.512+00:00   rc=0
+2026-12-05T07:25:38.512+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.553+00:00   rc=0
+2026-12-05T07:25:38.553+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.597+00:00   rc=0
+2026-12-05T07:25:38.597+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.644+00:00   rc=0
+2026-12-05T07:25:38.644+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.682+00:00   rc=0
+2026-12-05T07:25:38.682+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.721+00:00   rc=0
+2026-12-05T07:25:38.721+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.762+00:00   rc=0
+2026-12-05T07:25:38.762+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.799+00:00   rc=0
+2026-12-05T07:25:38.799+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.843+00:00   rc=0
+2026-12-05T07:25:38.843+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.886+00:00   rc=0
+2026-12-05T07:25:38.886+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.932+00:00   rc=0
+2026-12-05T07:25:38.932+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:38.983+00:00   rc=0
+2026-12-05T07:25:38.983+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:39.028+00:00   rc=0
+2026-12-05T07:25:39.028+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:39.076+00:00   rc=0
+2026-12-05T07:25:39.076+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:39.124+00:00   rc=0
+2026-12-05T07:25:39.124+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:39.160+00:00   rc=0
+2026-12-05T07:25:39.160+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:39.199+00:00   rc=0
+2026-12-05T07:25:39.199+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:39.246+00:00   rc=0
+2026-12-05T07:25:39.246+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:39.293+00:00   rc=0
+2026-12-05T07:25:39.293+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:39.332+00:00   rc=0
+2026-12-05T07:25:39.332+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:39.375+00:00   rc=0
+2026-12-05T07:25:39.375+00:00 $ docker exec 38e9d4ae5aa6 curl --noproxy * --fail -sS -o /dev/null --cacert /run/tls/ca.pem --resolve web:443:10.10.0.30 --connect-timeout 3 --max-time 10 -w %{http_code} %{time_connect} %{time_appconnect} %{time_starttransfer} %{time_total} https://web/
+2026-12-05T07:25:39.414+00:00   rc=0
+2026-12-05T07:25:39.414+00:00 $ docker exec 9f92114b241c mkdir -m 700 /tmp/iperf-dbec7f059fbc4a3493fb572ac3a1abf7
+2026-12-05T07:25:39.463+00:00   rc=0
+2026-12-05T07:25:39.463+00:00 $ docker exec -d 9f92114b241c sh -c echo $$ > "$1/pid"; exec iperf3 -s -p "$2" > "$1/server.log" 2>&1 sh /tmp/iperf-dbec7f059fbc4a3493fb572ac3a1abf7 5201
+2026-12-05T07:25:39.507+00:00   rc=0
+2026-12-05T07:25:39.507+00:00 $ docker exec 9f92114b241c cat /tmp/iperf-dbec7f059fbc4a3493fb572ac3a1abf7/pid
+2026-12-05T07:25:39.554+00:00   rc=0
+2026-12-05T07:25:39.554+00:00 $ docker exec 9f92114b241c ss -Hltnp sport = :5201
+2026-12-05T07:25:39.590+00:00   rc=0
+2026-12-05T07:25:39.590+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:25:44.636+00:00   rc=0
+2026-12-05T07:25:44.637+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:25:49.675+00:00   rc=0
+2026-12-05T07:25:49.675+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:25:54.722+00:00   rc=0
+2026-12-05T07:25:54.722+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:25:59.760+00:00   rc=0
+2026-12-05T07:25:59.760+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:26:04.798+00:00   rc=0
+2026-12-05T07:26:04.798+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:26:09.850+00:00   rc=0
+2026-12-05T07:26:09.851+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:26:14.882+00:00   rc=0
+2026-12-05T07:26:14.883+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:26:19.921+00:00   rc=0
+2026-12-05T07:26:19.921+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:26:24.966+00:00   rc=0
+2026-12-05T07:26:24.966+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:26:30.006+00:00   rc=0
+2026-12-05T07:26:30.006+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:26:35.051+00:00   rc=0
+2026-12-05T07:26:35.051+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:26:40.091+00:00   rc=0
+2026-12-05T07:26:40.091+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:26:45.125+00:00   rc=0
+2026-12-05T07:26:45.126+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:26:50.177+00:00   rc=0
+2026-12-05T07:26:50.177+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:26:55.219+00:00   rc=0
+2026-12-05T07:26:55.220+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:27:00.261+00:00   rc=0
+2026-12-05T07:27:00.262+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:27:05.314+00:00   rc=0
+2026-12-05T07:27:05.314+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:27:10.361+00:00   rc=0
+2026-12-05T07:27:10.362+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:27:15.397+00:00   rc=0
+2026-12-05T07:27:15.398+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:27:20.432+00:00   rc=0
+2026-12-05T07:27:20.432+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:27:25.470+00:00   rc=0
+2026-12-05T07:27:25.470+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:27:30.497+00:00   rc=0
+2026-12-05T07:27:30.498+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:27:35.539+00:00   rc=0
+2026-12-05T07:27:35.539+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:27:40.575+00:00   rc=0
+2026-12-05T07:27:40.575+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:27:45.623+00:00   rc=0
+2026-12-05T07:27:45.623+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:27:50.661+00:00   rc=0
+2026-12-05T07:27:50.661+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:27:55.695+00:00   rc=0
+2026-12-05T07:27:55.695+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:28:00.744+00:00   rc=0
+2026-12-05T07:28:00.744+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:28:05.798+00:00   rc=0
+2026-12-05T07:28:05.798+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:28:10.833+00:00   rc=0
+2026-12-05T07:28:10.834+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:28:15.874+00:00   rc=0
+2026-12-05T07:28:15.874+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:28:20.919+00:00   rc=0
+2026-12-05T07:28:20.919+00:00 $ docker exec 38e9d4ae5aa6 iperf3 -c 10.10.0.30 -p 5201 -t 5 -J --connect-timeout 3000
+2026-12-05T07:28:25.956+00:00   rc=0
+2026-12-05T07:28:25.957+00:00 $ docker exec 9f92114b241c sh -c test "$(cat /proc/$1/comm 2>/dev/null)" != iperf3 || kill -TERM "$1" sh 142
+2026-12-05T07:28:25.994+00:00   rc=0
+2026-12-05T07:28:25.994+00:00 $ docker exec 9f92114b241c cat /tmp/iperf-dbec7f059fbc4a3493fb572ac3a1abf7/server.log
+2026-12-05T07:28:26.027+00:00   rc=0
+2026-12-05T07:28:26.027+00:00 $ docker exec 9f92114b241c rm -rf /tmp/iperf-dbec7f059fbc4a3493fb572ac3a1abf7
+2026-12-05T07:28:26.076+00:00   rc=0
+2026-12-05T07:28:26.077+00:00 perf run end completed=True

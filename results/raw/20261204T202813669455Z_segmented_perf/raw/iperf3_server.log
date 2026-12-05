@@ -1,0 +1,493 @@
+-----------------------------------------------------------
+Server listening on 5201 (test #1)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 50062
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 50064
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  11.1 GBytes  95.2 Gbits/sec                  
+[  5]   1.00-2.00   sec  11.2 GBytes  95.8 Gbits/sec                  
+[  5]   2.00-3.00   sec  11.2 GBytes  96.4 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.6 GBytes  91.4 Gbits/sec                  
+[  5]   4.00-5.00   sec  11.1 GBytes  95.3 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  55.2 GBytes  94.8 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #2)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 50070
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 50086
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.9 GBytes  93.6 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.9 GBytes  94.0 Gbits/sec                  
+[  5]   2.00-3.00   sec  11.2 GBytes  96.0 Gbits/sec                  
+[  5]   3.00-4.00   sec  11.1 GBytes  95.4 Gbits/sec                  
+[  5]   4.00-5.00   sec  11.0 GBytes  94.8 Gbits/sec                  
+[  5]   5.00-5.00   sec   256 KBytes  47.7 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  55.2 GBytes  94.8 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #3)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 55064
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 55068
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.8 GBytes  93.0 Gbits/sec                  
+[  5]   1.00-2.00   sec  11.0 GBytes  94.2 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.7 GBytes  92.0 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.7 GBytes  91.7 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.8 GBytes  92.6 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  54.0 GBytes  92.7 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #4)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 55076
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 55080
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.8 GBytes  93.1 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.4 GBytes  89.7 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.6 GBytes  91.1 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.5 GBytes  90.2 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.4 GBytes  89.1 Gbits/sec                  
+[  5]   5.00-5.00   sec  1.06 MBytes  69.1 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  52.8 GBytes  90.6 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #5)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 43818
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 43826
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.5 GBytes  89.9 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.1 GBytes  86.8 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.6 GBytes  90.9 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.3 GBytes  88.4 Gbits/sec                  
+[  5]   4.00-5.00   sec  9.98 GBytes  85.8 Gbits/sec                  
+[  5]   5.00-5.00   sec   128 KBytes  14.2 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  51.4 GBytes  88.4 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #6)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 43836
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 43844
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  9.99 GBytes  85.8 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.2 GBytes  88.0 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.2 GBytes  87.2 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.5 GBytes  90.2 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.1 GBytes  86.9 Gbits/sec                  
+[  5]   5.00-5.00   sec  1.00 MBytes  47.4 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  51.0 GBytes  87.6 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #7)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 45804
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 45816
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.2 GBytes  87.9 Gbits/sec                  
+[  5]   1.00-2.00   sec  9.90 GBytes  85.0 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.2 GBytes  87.3 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.1 GBytes  87.1 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.2 GBytes  87.9 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  50.7 GBytes  87.0 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #8)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 45828
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 45842
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.1 GBytes  86.6 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.0 GBytes  86.1 Gbits/sec                  
+[  5]   2.00-3.00   sec  9.81 GBytes  84.3 Gbits/sec                  
+[  5]   3.00-4.00   sec  9.99 GBytes  85.9 Gbits/sec                  
+[  5]   4.00-5.00   sec  9.97 GBytes  85.6 Gbits/sec                  
+[  5]   5.00-5.00   sec   768 KBytes  65.5 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  49.9 GBytes  85.7 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #9)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 49876
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 49892
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  9.43 GBytes  81.0 Gbits/sec                  
+[  5]   1.00-2.00   sec  9.61 GBytes  82.6 Gbits/sec                  
+[  5]   2.00-3.00   sec  9.61 GBytes  82.5 Gbits/sec                  
+[  5]   3.00-4.00   sec  9.44 GBytes  81.1 Gbits/sec                  
+[  5]   4.00-5.00   sec  9.73 GBytes  83.6 Gbits/sec                  
+[  5]   5.00-5.00   sec   512 KBytes  53.1 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  47.8 GBytes  82.2 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #10)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 49898
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 49912
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  9.75 GBytes  83.7 Gbits/sec                  
+[  5]   1.00-2.00   sec  9.67 GBytes  83.1 Gbits/sec                  
+[  5]   2.00-3.00   sec  9.60 GBytes  82.4 Gbits/sec                  
+[  5]   3.00-4.00   sec  9.17 GBytes  78.8 Gbits/sec                  
+[  5]   4.00-5.00   sec  9.98 GBytes  85.7 Gbits/sec                  
+[  5]   5.00-5.00   sec   448 KBytes  63.3 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  48.2 GBytes  82.8 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #11)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 58006
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 58016
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  9.30 GBytes  79.9 Gbits/sec                  
+[  5]   1.00-2.00   sec  9.66 GBytes  82.9 Gbits/sec                  
+[  5]   2.00-3.00   sec  9.35 GBytes  80.4 Gbits/sec                  
+[  5]   3.00-4.00   sec  9.52 GBytes  81.8 Gbits/sec                  
+[  5]   4.00-5.00   sec  9.55 GBytes  82.1 Gbits/sec                  
+[  5]   5.00-5.00   sec   256 KBytes  52.4 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  47.4 GBytes  81.4 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #12)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 58032
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 58042
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  9.34 GBytes  80.2 Gbits/sec                  
+[  5]   1.00-2.00   sec  9.70 GBytes  83.3 Gbits/sec                  
+[  5]   2.00-3.00   sec  9.88 GBytes  84.8 Gbits/sec                  
+[  5]   3.00-4.00   sec  9.64 GBytes  82.8 Gbits/sec                  
+[  5]   4.00-5.00   sec  9.67 GBytes  83.1 Gbits/sec                  
+[  5]   5.00-5.00   sec  1.62 MBytes  81.6 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  48.2 GBytes  82.8 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #13)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 53116
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 53122
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  9.33 GBytes  80.1 Gbits/sec                  
+[  5]   1.00-2.00   sec  9.69 GBytes  83.3 Gbits/sec                  
+[  5]   2.00-3.00   sec  9.41 GBytes  80.9 Gbits/sec                  
+[  5]   3.00-4.00   sec  9.43 GBytes  81.0 Gbits/sec                  
+[  5]   4.00-5.00   sec  9.61 GBytes  82.6 Gbits/sec                  
+[  5]   5.00-5.00   sec   640 KBytes  68.1 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  47.5 GBytes  81.6 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #14)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 53128
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 53140
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  9.49 GBytes  81.5 Gbits/sec                  
+[  5]   1.00-2.00   sec  9.33 GBytes  80.2 Gbits/sec                  
+[  5]   2.00-3.00   sec  9.38 GBytes  80.5 Gbits/sec                  
+[  5]   3.00-4.00   sec  9.07 GBytes  77.9 Gbits/sec                  
+[  5]   4.00-5.00   sec  9.43 GBytes  81.0 Gbits/sec                  
+[  5]   5.00-5.00   sec   512 KBytes  55.2 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  46.7 GBytes  80.2 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #15)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 52102
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 52118
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  9.21 GBytes  79.1 Gbits/sec                  
+[  5]   1.00-2.00   sec  8.98 GBytes  77.2 Gbits/sec                  
+[  5]   2.00-3.00   sec  9.62 GBytes  82.6 Gbits/sec                  
+[  5]   3.00-4.00   sec  9.55 GBytes  82.0 Gbits/sec                  
+[  5]   4.00-5.00   sec  9.50 GBytes  81.6 Gbits/sec                  
+[  5]   5.00-5.00   sec  1.75 MBytes   129 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  46.9 GBytes  80.5 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #16)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 52130
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 52132
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  9.41 GBytes  80.8 Gbits/sec                  
+[  5]   1.00-2.00   sec  9.24 GBytes  79.4 Gbits/sec                  
+[  5]   2.00-3.00   sec  9.80 GBytes  84.2 Gbits/sec                  
+[  5]   3.00-4.00   sec  9.45 GBytes  81.2 Gbits/sec                  
+[  5]   4.00-5.00   sec  9.14 GBytes  78.5 Gbits/sec                  
+[  5]   5.00-5.00   sec   128 KBytes  32.8 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  47.0 GBytes  80.8 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #17)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 49440
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 49444
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  8.65 GBytes  74.3 Gbits/sec                  
+[  5]   1.00-2.00   sec  9.75 GBytes  83.8 Gbits/sec                  
+[  5]   2.00-3.00   sec  9.41 GBytes  80.8 Gbits/sec                  
+[  5]   3.00-4.00   sec  9.43 GBytes  81.0 Gbits/sec                  
+[  5]   4.00-5.00   sec  9.36 GBytes  80.4 Gbits/sec                  
+[  5]   5.00-5.00   sec   640 KBytes  50.4 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  46.6 GBytes  80.0 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #18)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 49460
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 49468
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  9.42 GBytes  80.9 Gbits/sec                  
+[  5]   1.00-2.00   sec  9.17 GBytes  78.8 Gbits/sec                  
+[  5]   2.00-3.00   sec  9.60 GBytes  82.4 Gbits/sec                  
+[  5]   3.00-4.00   sec  9.10 GBytes  78.2 Gbits/sec                  
+[  5]   4.00-5.00   sec  9.04 GBytes  77.7 Gbits/sec                  
+[  5]   5.00-5.00   sec   128 KBytes  17.8 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  46.3 GBytes  79.6 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #19)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 35582
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 35592
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  9.21 GBytes  79.1 Gbits/sec                  
+[  5]   1.00-2.00   sec  9.60 GBytes  82.5 Gbits/sec                  
+[  5]   2.00-3.00   sec  9.52 GBytes  81.8 Gbits/sec                  
+[  5]   3.00-4.00   sec  9.93 GBytes  85.3 Gbits/sec                  
+[  5]   4.00-5.00   sec  9.80 GBytes  84.2 Gbits/sec                  
+[  5]   5.00-5.00   sec  2.06 MBytes  87.0 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  48.1 GBytes  82.6 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #20)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 35596
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 35612
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  9.78 GBytes  84.0 Gbits/sec                  
+[  5]   1.00-2.00   sec  9.85 GBytes  84.6 Gbits/sec                  
+[  5]   2.00-3.00   sec  9.92 GBytes  85.2 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.2 GBytes  87.4 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.1 GBytes  87.0 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  49.9 GBytes  85.6 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #21)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 54450
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 54452
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.2 GBytes  87.4 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.4 GBytes  89.3 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.4 GBytes  89.7 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.1 GBytes  87.1 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.3 GBytes  88.9 Gbits/sec                  
+[  5]   5.00-5.00   sec   512 KBytes  37.8 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  51.5 GBytes  88.5 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #22)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 54456
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 54470
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.3 GBytes  88.5 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.4 GBytes  89.3 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.4 GBytes  89.8 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.5 GBytes  89.8 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.6 GBytes  91.0 Gbits/sec                  
+[  5]   5.00-5.00   sec   640 KBytes  48.5 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  52.2 GBytes  89.7 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #23)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 49916
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 49924
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.6 GBytes  90.9 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.5 GBytes  90.4 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.5 GBytes  89.8 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.4 GBytes  89.3 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.6 GBytes  90.8 Gbits/sec                  
+[  5]   5.00-5.00   sec   896 KBytes  77.3 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  52.5 GBytes  90.2 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #24)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 49928
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 49930
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.7 GBytes  91.5 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.6 GBytes  90.6 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.4 GBytes  89.7 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.7 GBytes  91.7 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.6 GBytes  90.7 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  52.9 GBytes  90.8 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #25)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 40014
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 40026
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.8 GBytes  92.5 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.5 GBytes  90.4 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.7 GBytes  92.2 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.8 GBytes  92.7 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.6 GBytes  91.1 Gbits/sec                  
+[  5]   5.00-5.00   sec   640 KBytes  67.2 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  53.4 GBytes  91.8 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #26)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 40030
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 40046
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.6 GBytes  91.0 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.5 GBytes  90.0 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.3 GBytes  88.4 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.4 GBytes  89.6 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.2 GBytes  87.7 Gbits/sec                  
+[  5]   5.00-5.00   sec   128 KBytes  25.0 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  52.0 GBytes  89.3 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #27)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 58092
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 58094
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.7 GBytes  91.8 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.5 GBytes  90.6 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.7 GBytes  91.9 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.3 GBytes  88.8 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.5 GBytes  90.5 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  52.8 GBytes  90.7 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #28)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 58106
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 58120
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.6 GBytes  90.8 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.7 GBytes  91.5 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.6 GBytes  91.1 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.6 GBytes  91.4 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.7 GBytes  91.8 Gbits/sec                  
+[  5]   5.00-5.00   sec   384 KBytes  61.7 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  53.2 GBytes  91.3 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #29)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 36518
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 36524
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.9 GBytes  93.3 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.7 GBytes  91.9 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.8 GBytes  92.5 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.6 GBytes  91.3 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.9 GBytes  93.4 Gbits/sec                  
+[  5]   5.00-5.00   sec  1.19 MBytes  82.4 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  53.8 GBytes  92.5 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #30)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 36526
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 36540
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.9 GBytes  93.8 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.8 GBytes  92.9 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.7 GBytes  92.1 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.7 GBytes  92.3 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.8 GBytes  92.7 Gbits/sec                  
+[  5]   5.00-5.00   sec   256 KBytes  43.7 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  54.0 GBytes  92.7 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #31)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 43462
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 43478
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.9 GBytes  93.9 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.8 GBytes  92.6 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.9 GBytes  93.2 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.5 GBytes  89.8 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.6 GBytes  90.7 Gbits/sec                  
+[  5]   5.00-5.00   sec   384 KBytes  55.2 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  53.6 GBytes  92.1 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #32)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 43492
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 43508
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.7 GBytes  91.8 Gbits/sec                  
+[  5]   1.00-2.00   sec  11.0 GBytes  94.1 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.7 GBytes  91.9 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.9 GBytes  94.0 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.8 GBytes  92.8 Gbits/sec                  
+[  5]   5.00-5.00   sec  1.19 MBytes  75.5 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  54.1 GBytes  92.9 Gbits/sec                  receiver
+-----------------------------------------------------------
+Server listening on 5201 (test #33)
+-----------------------------------------------------------
+Accepted connection from 10.10.10.10, port 38990
+[  5] local 10.10.20.10 port 5201 connected to 10.10.10.10 port 38992
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  10.8 GBytes  92.8 Gbits/sec                  
+[  5]   1.00-2.00   sec  10.7 GBytes  91.7 Gbits/sec                  
+[  5]   2.00-3.00   sec  10.8 GBytes  92.6 Gbits/sec                  
+[  5]   3.00-4.00   sec  10.6 GBytes  91.4 Gbits/sec                  
+[  5]   4.00-5.00   sec  10.7 GBytes  92.3 Gbits/sec                  
+[  5]   5.00-5.00   sec   704 KBytes  57.7 Gbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-5.00   sec  53.7 GBytes  92.2 Gbits/sec                  receiver
+iperf3: interrupt - the server has terminated
+-----------------------------------------------------------
+Server listening on 5201 (test #34)
+-----------------------------------------------------------
