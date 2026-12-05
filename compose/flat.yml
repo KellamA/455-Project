@@ -1,0 +1,27 @@
+services:
+  client:
+    networks:
+      flat: {ipv4_address: 10.10.0.10}
+  admin:
+    networks:
+      flat: {ipv4_address: 10.10.0.20}
+  web:
+    networks:
+      flat: {ipv4_address: 10.10.0.30}
+  ssh:
+    networks:
+      flat: {ipv4_address: 10.10.0.40}
+  logger:
+    networks:
+      flat: {ipv4_address: 10.10.0.50}
+
+networks:
+  flat:
+    driver: bridge
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+        - subnet: 10.10.0.0/24
+          gateway: 10.10.0.254

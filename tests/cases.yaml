@@ -1,0 +1,16 @@
+# TCP probes to listening ports distinguish filtering from authentication.
+- {id: client-https, policy: P01, source: client, target: web, port: 443, probe: https, flat: success, segmented: success}
+- {id: admin-ssh, policy: P02, source: admin, target: ssh, port: 22, probe: ssh, flat: success, segmented: success}
+- {id: web-logging, policy: P03, source: web, target: logger, port: 514, probe: tcp, flat: success, segmented: success}
+- {id: ssh-logging, policy: P03, source: ssh, target: logger, port: 514, probe: tcp, flat: success, segmented: success}
+- {id: client-ssh, policy: P06, source: client, target: ssh, port: 22, probe: tcp, flat: success, segmented: timeout}
+- {id: client-logging, policy: P06, source: client, target: logger, port: 514, probe: tcp, flat: success, segmented: timeout}
+- {id: admin-web, policy: P06, source: admin, target: web, port: 443, probe: tcp, flat: success, segmented: timeout}
+- {id: server-client, policy: P06, source: web, target: client, port: 22, probe: tcp, flat: refused, segmented: timeout}
+- {id: client-rtt, policy: P07, source: client, target: web, probe: ping, flat: success, segmented: success}
+# Outside a performance run no process listens on port 5201.
+- {id: client-perf-port, policy: P08, source: client, target: web, port: 5201, probe: tcp, flat: refused, segmented: refused}
+- {id: admin-perf-port, policy: P06, source: admin, target: web, port: 5201, probe: tcp, flat: refused, segmented: timeout}
+- {id: client-admin, policy: D03, source: client, target: admin, port: 22, probe: tcp, flat: refused, segmented: timeout}
+- {id: client-admin-ping, policy: D03, source: client, target: admin, probe: ping, flat: success, segmented: timeout}
+- {id: web-ssh, policy: D09, source: web, target: ssh, port: 22, probe: tcp, flat: success, segmented: timeout}

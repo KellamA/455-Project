@@ -1,0 +1,11 @@
+Port 22
+HostKey /run/keys/ssh_host_ed25519_key
+AuthorizedKeysFile /etc/ssh/lab_authorized_keys
+AllowUsers lab
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+AuthenticationMethods publickey
+DisableForwarding yes
+PermitTunnel no
+LogLevel VERBOSE

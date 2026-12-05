@@ -1,0 +1,13 @@
+# Applies to traffic crossing fw or addressed to/from fw.
+P00: {action: allow, state: "established,related"}
+P01: {action: allow, from: client, to: web, tcp: 443}
+P02: {action: allow, from: admin, to: ssh, tcp: 22}
+P03: {action: allow, from: [web, ssh], to: logger, tcp: 514}
+P04: {action: allow, from: fw, to: logger, tcp: 514}
+P05: {action: allow, from: fw, to: fw, interface: lo}
+P06: {action: deny, scope: all remaining firewall traffic, log: ZT-DENY}
+P07: {action: allow, from: client, to: web, icmp: echo-request, purpose: RTT measurement}
+P08: {action: allow, from: client, to: web, tcp: 5201, purpose: throughput measurement}
+# Isolation objectives on shared bridges. These paths do not traverse fw.
+D03: {action: deny, from: client, to: admin, scope: same-zone isolation objective}
+D09: {action: deny, from: web, to: ssh, scope: same-zone isolation objective}

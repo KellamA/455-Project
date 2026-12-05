@@ -1,0 +1,62 @@
+x-endpoint: &endpoint
+  init: true
+  cap_drop: [NET_RAW]
+  dns: 127.0.0.1
+
+x-client: &client
+  <<: *endpoint
+  sysctls: {net.ipv4.ping_group_range: "0 0"}
+  build: ../hosts/client
+  volumes:
+    - ../secrets/ca.pem:/run/tls/ca.pem:ro
+
+services:
+  client:
+    <<: *client
+    hostname: client
+  admin:
+    <<: *client
+    hostname: admin
+    volumes:
+      - ../secrets/admin:/run/keys/admin:ro
+      - ../secrets/ca.pem:/run/tls/ca.pem:ro
+  web:
+    <<: *endpoint
+    hostname: web
+    depends_on:
+      logger: {condition: service_healthy}
+    build: {context: ../hosts, dockerfile: web/Dockerfile}
+    volumes:
+      - ../secrets/web.pem:/run/tls/web.pem:ro
+      - ../secrets/web.key:/run/tls/web.key:ro
+    healthcheck:
+      test: ["CMD-SHELL", "ss -Hlt 'sport = :443' | grep -q LISTEN"]
+      interval: 2s
+      timeout: 1s
+      retries: 15
+  ssh:
+    <<: *endpoint
+    hostname: ssh
+    depends_on:
+      logger: {condition: service_healthy}
+    build: {context: ../hosts, dockerfile: ssh/Dockerfile}
+    volumes:
+      - ../secrets/ssh_host_ed25519_key:/run/keys/ssh_host_ed25519_key:ro
+      - ../secrets/admin.pub:/run/keys/admin.pub:ro
+    healthcheck:
+      test: ["CMD-SHELL", "ss -Hlt 'sport = :22' | grep -q LISTEN"]
+      interval: 10s
+      timeout: 1s
+      retries: 5
+  logger:
+    <<: *endpoint
+    hostname: logger
+    healthcheck:
+      test: ["CMD-SHELL", "ss -Hlt 'sport = :514' | grep -q LISTEN"]
+      interval: 2s
+      retries: 15
+    build: ../hosts/logger
+    volumes:
+      - events:/var/log/lab
+volumes:
+  events:
