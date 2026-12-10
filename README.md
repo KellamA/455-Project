@@ -11,7 +11,7 @@ The flat and segmented modes use the same five endpoint images, keys and service
 | Policy objectives and actual outcomes | [Access comparison](results/processed/access_comparison.csv), [outcome rates](results/processed/access_rates.csv) and [central denial-log coverage](results/processed/deny_log_coverage.csv) |
 | Latency, HTTPS and throughput | [Median and p95 comparison](results/processed/perf_comparison.md) and [measured figures](results/processed/) |
 | Live demonstration | [Recorded backup](docs/demo.webm) and [demo procedure](docs/demo.md) |
-| Submission materials | [Deliverable audit](docs/deliverables.md), [report working draft](docs/report-draft.md) and [editable slides](docs/presentation-draft.pptx) |
+| Submission materials | [Project report (PDF)](docs/project-report.pdf), [final presentation (PDF)](CPTS%20455%20Final%20Presentation.pptx-1.pdf), and [deliverable audit](docs/deliverables.md) |
 
 ## Run locally
 
