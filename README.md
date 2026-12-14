@@ -4,18 +4,59 @@ Darron Li, Jackson Lusk and Kellam Adams
 
 The flat and segmented modes use the same five endpoint images, keys and service configurations. Only segmented mode adds the three-interface firewall. Each mode uses internal Docker bridges with no published ports.
 
-## Project evidence
+## Submission contents
+
+| Requirement | Where to find it |
+|---|---|
+| Final project report (PDF) | [report/project-report.pdf](report/project-report.pdf), with its [Word source](report/project-report.docx) |
+| Final presentation slides | [slides/final-presentation.pdf](slides/final-presentation.pdf) |
+| Code, scripts and configuration | [`compose/`](compose/), [`fw/`](fw/), [`hosts/`](hosts/), [`policy/`](policy/), [`tests/`](tests/), [`scripts/`](scripts/), [`analysis/`](analysis/), [`Makefile`](Makefile) and [`mk/`](mk/). The analysis is plain Python scripts; there are no notebooks. |
+| README with setup, dependencies, execution and expected output | This file: [Dependencies](#dependencies), [Run locally](#run-locally), [Collect the final evidence](#collect-the-final-evidence) and [Expected output](#expected-output) |
+| Diagrams | [Segmented network](diagrams/segmented-network.pdf) and [flat baseline](diagrams/flat-baseline.pdf) |
+| Experiment logs and sanitized packet captures | [`results/raw/`](results/raw/), with one directory per run. The header-only captures are under each `*_capture/pcap/` directory. |
+| Datasets, tables and graphs | [`results/processed/`](results/processed/), regenerated from `results/raw/` by `make analyze` |
+| Demonstration | [Recorded demo](demo/demo.webm) and [live demo procedure](demo/demo.md) |
+| Other documentation | [Performance methodology](docs/performance.md), [deliverable audit](docs/deliverables.md) and [course guidelines](docs/course-guidelines.pdf) |
+
+## Repository layout
+
+```
+report/       final report (PDF and Word source) and its markdown draft
+slides/       final presentation (PDF) and the working draft (PPTX)
+diagrams/     team-drawn segmented and flat network diagrams
+demo/         recorded demo and live demo procedure
+docs/         performance methodology, deliverable audit, course guidelines
+compose/      Docker Compose files for flat and segmented modes, plus route setup
+fw/           firewall image: nftables policy, ulogd NFLOG forwarding
+hosts/        per-host images and service configs (nginx, sshd, rsyslog)
+policy/       matrix.yaml, the allowed and denied flows each rule and test traces to
+tests/        cases.yaml, the access probes with expected outcomes per mode
+scripts/      access, performance, failure and capture runners; key generation
+analysis/     scripts that turn results/raw into results/processed
+results/raw/        untouched output of every run
+results/processed/  tables and graphs derived from results/raw
+```
+
+## Project evidence at a glance
 
 | Item | Where to find it |
 |---|---|
 | Policy objectives and actual outcomes | [Access comparison](results/processed/access_comparison.csv), [outcome rates](results/processed/access_rates.csv) and [central denial-log coverage](results/processed/deny_log_coverage.csv) |
 | Latency, HTTPS and throughput | [Median and p95 comparison](results/processed/perf_comparison.md) and [measured figures](results/processed/) |
-| Live demonstration | [Recorded backup](docs/demo.webm) and [demo procedure](docs/demo.md) |
-| Submission materials | [Project report (PDF)](docs/project-report.pdf), [final presentation (PDF)](CPTS%20455%20Final%20Presentation.pptx-1.pdf), and [deliverable audit](docs/deliverables.md) |
+| Live demonstration | [Recorded backup](demo/demo.webm) and [demo procedure](demo/demo.md) |
+| Submission materials | [Project report (PDF)](report/project-report.pdf), [final presentation (PDF)](slides/final-presentation.pdf), and [deliverable audit](docs/deliverables.md) |
+
+## Dependencies
+
+- Linux host with a local, rootful Docker Engine 28+ and Docker Compose 2.36+
+- Kernel support for nftables, connection tracking and NFLOG
+- GNU Make, Bash, OpenSSL, ssh-keygen, iproute2 and util-linux
+- Python 3.10+ with PyYAML for the test runners
+- For `make analyze`: the packages in [`analysis/requirements.txt`](analysis/requirements.txt) (`pip install -r analysis/requirements.txt`)
+
+Initial image builds need Debian registry and package access. After that, the test hosts run on isolated networks with no external access. The segmented startup uses sudo for namespace-local route setup when run as a regular user.
 
 ## Run locally
-
-Use a local, rootful Linux Docker Engine 28+ with Compose 2.36+ and kernel nftables, connection tracking and NFLOG support. Install GNU Make, Bash, OpenSSL, ssh-keygen, iproute2, util-linux, Python 3.10+ and PyYAML. Initial image builds need Debian registry and package access. Test hosts run on isolated networks. The segmented startup uses sudo for namespace-local route setup when run as a regular user.
 
 Run from the repository root. Run the access tests before teardown so the runner can save the central log from the project volume.
 
@@ -69,4 +110,16 @@ Run each target separately and keep the path printed by the runner. Each access 
 
 Then run `make down`, `make flat-up`, `make test-access MODE=flat`, `make test-perf MODE=flat RUNS=30`, and `make down`. Run one suite at a time. Run performance measurements on an idle host. Build the shared client and web images once before collecting either mode. For an ad-hoc capture, use `make capture IFACE=fw-user DURATION=30` while generating the intended traffic in a second terminal.
 
-Install `analysis/requirements.txt` in a Python environment with PyYAML and run `make analyze PYTHON=/path/to/python` to regenerate the tables and figures. Each historical run keeps its original expectations, including policy differences across the branches. See the [performance methodology](docs/performance.md), [deliverable audit](docs/deliverables.md) and [demo procedure](docs/demo.md).
+Install `analysis/requirements.txt` in a Python environment with PyYAML and run `make analyze PYTHON=/path/to/python` to regenerate the tables and figures. Each historical run keeps its original expectations, including policy differences across the branches. See the [performance methodology](docs/performance.md), [deliverable audit](docs/deliverables.md) and [demo procedure](demo/demo.md).
+
+## Expected output
+
+Each test target writes one new timestamped directory, `results/raw/<timestamp>_<mode>_<suite>/`. Every directory has a `meta.json` with the commit, mode, timestamp, run count and host details.
+
+| Target | Terminal output | Files in the run directory |
+|---|---|---|
+| `make test-access MODE=...` | One line per case: `<case>: expected <outcome>, observed <outcome>`. The exit status is non-zero if any case doesn't match. | `<source>-<target>.txt` tool output per case, `summary.csv` (`id, policy, source, target, port, expected, observed, exit_code`), `central.log` and, in segmented mode, `ruleset.nft` |
+| `make test-perf MODE=... RUNS=30` | Progress for ping, curl and iperf3, then `Wrote results/raw/...` with the measured and failed sample counts | `raw/ping.txt`, `raw/curl.txt`, `raw/iperf3/` JSON, `raw/iperf3_server.log`, `run.log` and `summary.csv`. An interrupted run keeps partial results and sets `completed=false` in `meta.json`. |
+| `make test-fail` | One line per scenario step: `<scenario> <step>: expected <outcome>, observed <outcome>`, plus the restore-to-first-HTTPS time | `results.csv`, `commands.log`, `central.log` and `ruleset.nft` |
+| `make capture-flows` | Capture progress per flow | `pcap/` with a header-only `.pcap` and `.tcpdump.txt` per firewall interface, `flows.csv`, `summary.csv`, per-flow `.txt` output and `central.log` |
+| `make analyze` | The number of runs indexed, the perf runs compared and the figures written | In `results/processed/`: `experiment_index.csv`, the `access_*.csv` tables and `access_comparison.png`, plus `perf_stats.csv`, `perf_comparison.csv`, `perf_comparison.md` and one `perf_<metric>.png` per metric |
