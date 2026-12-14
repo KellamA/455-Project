@@ -12,7 +12,7 @@ The lab compares two arrangements of the same five hosts. One places them on a s
 | Kellam Adams | Services, authentication, and centralized logging | Configured key-only SSH and log forwarding, developed access and failure tests, and collected early captures with payload removal. |
 | Jackson Lusk | Topology, segmentation, routing, and connectivity testing | Built the client-to-web performance runner and analysis for latency, HTTPS, and throughput. Added sample counts and refined throughput reporting. |
 
-The middle column follows [section 3 of the proposal](../455%20PROJECT.pdf). The final column draws on the project history, including Darron’s commits `d26eba2` and `6d0f36b`, Kellam’s `7b6ce44`, `580669e`, and `ae8aeb7`, and Jackson’s `e70011f` and `2a729a1`.
+The middle column follows [section 3 of the proposal](../455%20PROJECT.md). The final column draws on the project history, including Darron’s commits `d26eba2` and `6d0f36b`, Kellam’s `7b6ce44`, `580669e`, and `ae8aeb7`, and Jackson’s `e70011f` and `2a729a1`.
 
 ## Objective and motivation
 

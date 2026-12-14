@@ -1,10 +1,10 @@
 # Submission audit
 
-The [final project guidelines](../Final%20Project%20Guidelines.pdf) list the package requirements on page 4 and the report structure on pages 4–5. The [team proposal](../455%20PROJECT.pdf) also lists the promised supporting materials.
+The [final project guidelines](../Final%20Project%20Guidelines.pdf) list the package requirements on page 4 and the report structure on pages 4–5. The [team proposal](../455%20PROJECT.md) also lists the promised supporting materials.
 
 | Proposal item | Verified artifact or remaining work |
 |---|---|
-| Architecture diagram | The report describes the topology and slide 2 identifies the hosts in each zone. The drawing promised in the proposal still needs to be added. |
+| Architecture diagram | Section 5 of the report includes the team’s [segmented network diagram](../Segmented%20Network%20Diagram.pdf) and [flat baseline diagram](../Flat%20Baseline%20Diagram.pdf), with both captions on page 4. |
 | Topology, routing and default deny | Both Compose configurations validated. The segmented startup checked the live nftables rules and verified each endpoint's default route through its zone's .1 address. |
 | HTTPS, SSH and central logging | Verified HTTPS, key-authenticated SSH and service-to-logger connectivity are covered in both [access runs](../results/processed/access_comparison.csv). The separate segmented failure run covers rejected credentials. |
 | Authorized and unauthorized access, management access, server-to-client and compromised-client reachability | Both modes ran the same 14 fixed probes. Inspect [outcome counts](../results/processed/access_rates.csv), [policy mismatches](../results/processed/access_mismatches.csv) and [denial-log coverage](../results/processed/deny_log_coverage.csv). A same-zone limitation remains. |
@@ -13,7 +13,7 @@ The [final project guidelines](../Final%20Project%20Guidelines.pdf) list the pac
 | Latency, TCP throughput, connection establishment, HTTPS timing and overhead | [Paired comparison](../results/processed/perf_comparison.md) and [per-run statistics](../results/processed/perf_stats.csv). The completed runs used three warm-ups plus 30 measured iterations per tool in each mode. |
 | Tables and graphs | [Access comparison](../results/processed/access_comparison.png) and [performance plots and tables](../results/processed/) regenerate from raw observations using `make analyze`. |
 | Setup and reproduction | [README](../README.md), [measurement protocol](performance.md) and [run index](../results/processed/experiment_index.csv). The integrated runs record input hashes, image IDs, host details and the runtime environment. |
-| Final report and slides | [Project report (PDF)](project-report.pdf), [editable report source](report-draft.md), and [final presentation (PDF)](../CPTS%20455%20Final%20Presentation.pptx-1.pdf). The report incorporates the team’s findings and proposed follow-up experiments from slides 4–8. |
+| Final report and slides | [Project report (PDF)](project-report.pdf), and [final presentation (PDF)](../CPTS%20455%20Final%20Presentation.pptx-1.pdf). The report incorporates the team’s findings and proposed follow-up experiments from slides 4–8. |
 | Technical demonstration | [Recorded segmented demo](demo.webm) and [live flat/segmented demo procedure](demo.md). |
 | Proposal approval and November check-in | The proposal is present. Submission, approval and participation must be verified against the team's course records. |
 
