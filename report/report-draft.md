@@ -12,7 +12,7 @@ The lab compares two arrangements of the same five hosts. One places them on a s
 | Kellam Adams | Services, authentication, and centralized logging | Configured key-only SSH and log forwarding, developed access and failure tests, and collected early captures with payload removal. |
 | Jackson Lusk | Topology, segmentation, routing, and connectivity testing | Built the client-to-web performance runner and analysis for latency, HTTPS, and throughput. Added sample counts and refined throughput reporting. |
 
-The middle column follows [section 3 of the proposal](../455%20PROJECT.md). The final column draws on the project history, including Darron’s commits `d26eba2` and `6d0f36b`, Kellam’s `7b6ce44`, `580669e`, and `ae8aeb7`, and Jackson’s `e70011f` and `2a729a1`.
+The middle column follows section 3 of the proposal. The final column draws on the project history, including commits `c304c5e` (firewall policy, hosts and services), `f5a4661` (access, performance and capture scripts), and `5505ace` (raw runs and analysis).
 
 ## Objective and motivation
 
@@ -39,7 +39,7 @@ Traffic from client to web crosses the user and server interfaces of the router.
 
 Both modes use the same endpoint images, services, certificates, SSH credentials, and resource settings. Fourteen fixed probes cover required services, unauthorized inter-zone paths, same-zone isolation objectives, and measurement permissions. The regular client represents the compromised-user starting point. The suite records success, refusal, and timeout separately and saves the central log before teardown. [Probe definitions](../tests/cases.yaml)
 
-Performance measurements use only the authorized client-to-web path. For each mode, the runner records three warm-ups followed by 30 measured iterations per tool. Each HTTPS request opens a fresh connection and verifies the lab CA. Each bulk TCP transfer lasts five seconds. The analysis excludes warm-ups and reports the median, p95, sample count, and failures. A separate segmented run exercises an unauthorized SSH key, a logger outage, and temporary removal of the HTTPS allow rule. [Measurement protocol](performance.md)
+Performance measurements use only the authorized client-to-web path. For each mode, the runner records three warm-ups followed by 30 measured iterations per tool. Each HTTPS request opens a fresh connection and verifies the lab CA. Each bulk TCP transfer lasts five seconds. The analysis excludes warm-ups and reports the median, p95, sample count, and failures. A separate segmented run exercises an unauthorized SSH key, a logger outage, and temporary removal of the HTTPS allow rule. [Measurement protocol](../docs/performance.md)
 
 ## Implementation details
 
@@ -87,35 +87,35 @@ The project’s integrated-run notes trace the three same-zone mismatches to the
 
 > Client-to-admin TCP received a refusal, client-to-admin ping received a reply, and web-to-SSH opened a TCP connection. The first two traverse the user bridge and the third traverses the server bridge. The router cannot enforce D03 or D09 on these paths.
 
-The notes also record a matching packet tuple for each of the five inter-zone timeouts. Retransmissions can produce several records for a single probe. The unit of comparison in the access table is one probe. [Integrated-run notes](deliverables.md) · [Central denial-log matches](../results/processed/deny_log_coverage.csv)
+The notes also record a matching packet tuple for each of the five inter-zone timeouts. Retransmissions can produce several records for a single probe. The unit of comparison in the access table is one probe. [Integrated-run notes](../docs/deliverables.md) · [Central denial-log matches](../results/processed/deny_log_coverage.csv)
 
-**Service access and authentication.** The demonstration pairs the client’s SSH timeout with a matching firewall record. As the team puts it on slide 4, “HTTPS and admin SSH work. Client SSH times out.” The separate invalid-key test starts on the permitted admin path. Its evidence is an SSH rejection, a corresponding authentication log entry, and a successful retry with the authorized key. The outage test records both successful service requests during the outage and delivery of the two marked messages after the logger returns. [Team presentation, slides 4 and 7](../CPTS%20455%20Final%20Presentation.pptx-1.pdf) · [Failure observations](../results/raw/20261204T203113484005Z_segmented_failures/results.csv)
+**Service access and authentication.** The demonstration pairs the client’s SSH timeout with a matching firewall record. As the team puts it on slide 4, “HTTPS and admin SSH work. Client SSH times out.” The separate invalid-key test starts on the permitted admin path. Its evidence is an SSH rejection, a corresponding authentication log entry, and a successful retry with the authorized key. The outage test records both successful service requests during the outage and delivery of the two marked messages after the logger returns. [Team presentation, slides 4 and 7](../slides/final-presentation.pdf) · [Failure observations](../results/raw/20261204T203113484005Z_segmented_failures/results.csv)
 
-**Performance tradeoff.** Slide 6 places the short HTTPS request and bulk TCP transfer side by side. Median HTTPS time went from 3.097 ms in flat mode to 2.306 ms in segmented mode. Median throughput went from 104.9 to 88.0 Gbit/s. The team identifies two limits on interpreting that difference. Both endpoints share one physical host, and the segmented mode adds routing and filtering together. The results table includes the p95 values and retransmission counts for both sessions. [Team presentation, slides 6 and 8](../CPTS%20455%20Final%20Presentation.pptx-1.pdf) · [Performance comparison](../results/processed/perf_comparison.md)
+**Performance tradeoff.** Slide 6 places the short HTTPS request and bulk TCP transfer side by side. Median HTTPS time went from 3.097 ms in flat mode to 2.306 ms in segmented mode. Median throughput went from 104.9 to 88.0 Gbit/s. The team identifies two limits on interpreting that difference. Both endpoints share one physical host, and the segmented mode adds routing and filtering together. The results table includes the p95 values and retransmission counts for both sessions. [Team presentation, slides 6 and 8](../slides/final-presentation.pdf) · [Performance comparison](../results/processed/perf_comparison.md)
 
 ## Optimization and refinement
 
-An early segmented performance run attempted to start a helper container in the client’s network namespace. The runtime returned exit code 126 before the first sample. The revised runner executes the tools inside the existing endpoints and starts a temporary iperf3 listener inside web. Both modes can then reuse the same images and path. The failed run retains its empty summary and incomplete status. With no earlier timing samples, the change can be evaluated for measurement completion only. [Original run log](../results/raw/20261204T202616034285Z_segmented_perf/run.log) · [Revised measurement protocol](performance.md)
+An early segmented performance run attempted to start a helper container in the client’s network namespace. The runtime returned exit code 126 before the first sample. The revised runner executes the tools inside the existing endpoints and starts a temporary iperf3 listener inside web. Both modes can then reuse the same images and path. The failed run retains its empty summary and incomplete status. With no earlier timing samples, the change can be evaluated for measurement completion only. [Original run log](../results/raw/20261204T202616034285Z_segmented_perf/run.log) · [Revised measurement protocol](../docs/performance.md)
 
 ## Challenges and resolutions
 
 - **Selecting the forwarding path.** A bridge gateway chosen by the container runtime would change which device sees a probe. Segmented startup sets each endpoint’s default route inside its network namespace and prints the installed route. Direct peers on the same subnet still communicate over their bridge. [Route setup](../compose/routes.sh)
 - **Attributing a timeout.** A client timeout alone leaves the reason ambiguous. The access suite retains per-probe output and the central log. The capture run adds timestamps and captures at three firewall interfaces so the team can trace a specific source, destination, and port. [Capture flow index](../results/raw/20261204T203125456745Z_segmented_capture/flows.csv)
-- **Comparing policy revisions.** Earlier runs used different meanings for some policy IDs. The analysis retains the saved expectations for each run and identifies the integrated flat and segmented pair separately. [Run index and policy history](deliverables.md)
+- **Comparing policy revisions.** Earlier runs used different meanings for some policy IDs. The analysis retains the saved expectations for each run and identifies the integrated flat and segmented pair separately. [Run index and policy history](../docs/deliverables.md)
 
 ## Constraints and limitations
 
-There is one performance session per mode on one physical host, with roughly eleven hours between session starts. Thirty iterations characterize variation within a session. Changes in host scheduling or load between sessions remain possible. The throughput values describe local virtual networking, and the timing comparison combines routing and filtering. Both conditions already use TLS and key-based SSH. [Run provenance](deliverables.md)
+There is one performance session per mode on one physical host, with roughly eleven hours between session starts. Thirty iterations characterize variation within a session. Changes in host scheduling or load between sessions remain possible. The throughput values describe local virtual networking, and the timing comparison combines routing and filtering. Both conditions already use TLS and key-based SSH. [Run provenance](../docs/deliverables.md)
 
 The fixed probes cover selected host, port, and protocol combinations. A successful TCP connection establishes reachability only. An SSH login requires a separate authentication test. Router captures cover traffic that reaches its interfaces. The two queued outage markers establish a narrow check on log delivery, with no sustained load or prolonged outage in that test. [Probe definitions](../tests/cases.yaml) · [Failure observations](../results/raw/20261204T203113484005Z_segmented_failures/results.csv)
 
 ## Conclusion and future work
 
-The four authorized service checks succeeded in both modes. With segmentation, all five unauthorized inter-zone probes timed out and had matching firewall records. None of the three same-zone probes timed out. The topology notes explain the boundary. “The firewall therefore enforces inter-zone policy only for traffic that traverses it.” On the permitted client-to-web path, the team recorded lower bulk throughput and a shorter median HTTPS request time in the segmented session. [Team presentation, slides 5–6](../CPTS%20455%20Final%20Presentation.pptx-1.pdf) · [Central denial-log matches](../results/processed/deny_log_coverage.csv) · [Topology notes](../README.md)
+The four authorized service checks succeeded in both modes. With segmentation, all five unauthorized inter-zone probes timed out and had matching firewall records. None of the three same-zone probes timed out. The topology notes explain the boundary. “The firewall therefore enforces inter-zone policy only for traffic that traverses it.” On the permitted client-to-web path, the team recorded lower bulk throughput and a shorter median HTTPS request time in the segmented session. [Team presentation, slides 5–6](../slides/final-presentation.pdf) · [Central denial-log matches](../results/processed/deny_log_coverage.csv) · [Topology notes](../README.md)
 
 ### Short team reflection and next experiments
 
-The team paired three limitations with specific changes to the next experiment. [Team presentation, slide 8](../CPTS%20455%20Final%20Presentation.pptx-1.pdf)
+The team paired three limitations with specific changes to the next experiment. [Team presentation, slide 8](../slides/final-presentation.pdf)
 
 | Design constraint identified by the team | Next experiment proposed by the team |
 |---|---|
