@@ -1,8 +1,8 @@
-# Submission audit
+# Project evidence guide
 
 The [final project guidelines](course-guidelines.pdf) list the package requirements on page 4 and the report structure on pages 4–5.
 
-| Proposal item | Verified artifact or remaining work |
+| Proposal item | Supporting evidence |
 |---|---|
 | Architecture diagram | Section 5 of the report includes the team’s [segmented network diagram](../diagrams/segmented-network.pdf) and [flat baseline diagram](../diagrams/flat-baseline.pdf), with both captions on page 4. |
 | Topology, routing and default deny | Both Compose configurations validated. The segmented startup checked the live nftables rules and verified each endpoint's default route through its zone's .1 address. |
@@ -13,9 +13,8 @@ The [final project guidelines](course-guidelines.pdf) list the package requireme
 | Latency, TCP throughput, connection establishment, HTTPS timing and overhead | [Paired comparison](../results/processed/perf_comparison.md) and [per-run statistics](../results/processed/perf_stats.csv). The completed runs used three warm-ups plus 30 measured iterations per tool in each mode. |
 | Tables and graphs | [Access comparison](../results/processed/access_comparison.png) and [performance plots and tables](../results/processed/) regenerate from raw observations using `make analyze`. |
 | Setup and reproduction | [README](../README.md), [measurement protocol](performance.md) and [run index](../results/processed/experiment_index.csv). The integrated runs record input hashes, image IDs, host details and the runtime environment. |
-| Final report and slides | [project report (PDF)](../report/project-report.pdf), its [Word source](../report/project-report.docx), and the [final presentation (PDF)](../slides/final-presentation.pdf). The report incorporates the team’s findings and proposed follow-up experiments from slides 4–8. |
+| Final report and slides | [project report (PDF)](../report/project-report.pdf), its [Word source](../report/project-report.docx), and the [final presentation (PDF)](../slides/final-presentation.pdf). The [team reflection](../Team-Reflection.pdf) and [AI disclosure](../AI-Disclosure.pdf) are also available separately. |
 | Technical demonstration | [Recorded segmented demo](../demo/demo.webm) and [live flat/segmented demo procedure](../demo/demo.md). |
-| Proposal approval and November check-in | Submission, approval and participation must be verified against the team's course records. |
 
 ## Integrated runs
 

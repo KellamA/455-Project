@@ -111,13 +111,19 @@ The fixed probes cover selected host, port, and protocol combinations. A success
 
 ## Conclusion and future work
 
-The four authorized service checks succeeded in both modes. With segmentation, all five unauthorized inter-zone probes timed out and had matching firewall records. None of the three same-zone probes timed out. The topology notes explain the boundary. “The firewall therefore enforces inter-zone policy only for traffic that traverses it.” On the permitted client-to-web path, the team recorded lower bulk throughput and a shorter median HTTPS request time in the segmented session. [Team presentation, slides 5–6](../slides/final-presentation.pdf) · [Central denial-log matches](../results/processed/deny_log_coverage.csv) · [Topology notes](../README.md)
+All four authorized service checks succeeded in both modes. The segmented firewall logged and dropped all five unauthorized inter-zone probes. All three same-zone probes reached their targets. On the permitted client-to-web path, we measured lower bulk throughput and a shorter median HTTPS request time in the segmented session. [Team presentation, slides 5–6](../slides/final-presentation.pdf) · [Central denial-log matches](../results/processed/deny_log_coverage.csv) · [Topology notes](../README.md)
 
-### Short team reflection and next experiments
+### Team reflection
 
-The team paired three limitations with specific changes to the next experiment. [Team presentation, slide 8](../slides/final-presentation.pdf)
+The most useful result was a failed isolation test. Our client could still ping the admin host, even with the default-deny rule in place. Tracing the packet path explained why. The two hosts shared a bridge, so the firewall never saw the request. We would now draw the path for each access rule before choosing where to enforce it.
 
-| Design constraint identified by the team | Next experiment proposed by the team |
+We also learned to ask which device answered a connection attempt. The client’s SSH timeout matched a firewall log entry. When we tried an unauthorized key from the admin host, the SSH server itself rejected it. Comparing those logs let us explain two failures that would have looked identical in a simple pass/fail table.
+
+### Next experiments
+
+[Team presentation, slide 8](../slides/final-presentation.pdf)
+
+| Design constraint | Next experiment |
 |---|---|
 | Same-zone peers share a bridge. | Add host-level filtering and repeat the same three peer probes. |
 | One machine and one measured session per mode. | Repeat paired runs in alternating order, then repeat on separate machines. |
@@ -141,3 +147,7 @@ The team paired three limitations with specific changes to the next experiment. 
 ![HTTPS request timing distributions in milliseconds](../results/processed/perf_https_total_ms.png)
 
 ![TCP throughput distributions in megabits per second](../results/processed/perf_throughput_mbps.png)
+
+## Use of generative AI
+
+The team used Claude (Anthropic) to explain networking concepts, organize the final report, set up Git, troubleshoot the lab on different operating systems, and draft speaking scripts for the final presentation. We also used Codex (OpenAI) to help write the reflection and this disclosure, edit the report and slides, and organize and check the submission. The team reviewed all AI-assisted material and can explain everything in this submission.
